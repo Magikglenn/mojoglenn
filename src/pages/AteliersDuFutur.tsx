@@ -26,15 +26,15 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import heroPhoto from "@/assets/ateliers-hero-payer-publier.png.asset.json";
-import glennTotal from "@/assets/ateliers-glenn-total.jpg.asset.json";
-import hackathonPhoto from "@/assets/ateliers-hackathon-room.jpeg.asset.json";
-import cartePolitique from "@/assets/ateliers-carte-politique.png.asset.json";
-import carteSociete from "@/assets/ateliers-carte-societe.png.asset.json";
-import carteScoreSocial from "@/assets/ateliers-carte-score-social.png.asset.json";
-import collageCartes from "@/assets/ateliers-collage-cartes.png.asset.json";
-import jeuCartes1 from "@/assets/ateliers-jeu-cartes-1.jpg.asset.json";
-import jeuCartes2 from "@/assets/ateliers-jeu-cartes-2.jpg.asset.json";
+import heroPhoto from "@/assets/ateliers-hero-payer-publier.png";
+import glennTotal from "@/assets/ateliers-glenn-total.jpg";
+import hackathonPhoto from "@/assets/ateliers-hackathon-room.jpeg";
+import cartePolitique from "@/assets/ateliers-carte-politique.png";
+import carteSociete from "@/assets/ateliers-carte-societe.png";
+import carteScoreSocial from "@/assets/ateliers-carte-score-social.png";
+import collageCartes from "@/assets/ateliers-collage-cartes.png";
+import jeuCartes1 from "@/assets/ateliers-jeu-cartes-1.jpg";
+import jeuCartes2 from "@/assets/ateliers-jeu-cartes-2.jpg";
 
 const categories = [
   {
@@ -127,37 +127,37 @@ const offers = [
 
 const cardGallery = [
   {
-    src: collageCartes.url,
+    src: collageCartes,
     alt: "Collage de cartes illustrées des Ateliers du Futur représentant plusieurs scénarios prospectifs.",
     className: "md:col-span-2",
     caption: "Vue d'ensemble du jeu de cartes illustrées",
   },
   {
-    src: jeuCartes1.url,
+    src: jeuCartes1,
     alt: "Participants à un atelier des Ateliers du Futur manipulant les cartes illustrées autour d'une table.",
     className: "",
     caption: "Les cartes en main, en pleine discussion",
   },
   {
-    src: cartePolitique.url,
+    src: cartePolitique,
     alt: "Carte illustrée de prospective catégorie Politique intitulée Payer pour publier.",
     className: "",
     caption: "Exemple de carte — catégorie Politique",
   },
   {
-    src: jeuCartes2.url,
+    src: jeuCartes2,
     alt: "Groupe de participants aux Ateliers du Futur en atelier extérieur, cartes disposées sur la table.",
     className: "md:col-span-2",
     caption: "Un atelier en action, sous les parasols",
   },
   {
-    src: carteSociete.url,
+    src: carteSociete,
     alt: "Carte illustrée de prospective catégorie Société intitulée Un monde sans marque.",
     className: "",
     caption: "Exemple de carte — catégorie Société",
   },
   {
-    src: carteScoreSocial.url,
+    src: carteScoreSocial,
     alt: "Carte illustrée de prospective catégorie Société autour du score social professionnel.",
     className: "",
     caption: "Exemple de carte — Score social",
@@ -166,11 +166,11 @@ const cardGallery = [
 
 const hackathonGallery = [
   {
-    src: hackathonPhoto.url,
+    src: hackathonPhoto,
     alt: "Participants en atelier de hackathon animés autour d'une table de travail.",
   },
   {
-    src: glennTotal.url,
+    src: glennTotal,
     alt: "Glenn Le Bourhis lors d'un événement avec un support visuel lié à un atelier prospectif.",
   },
 ] as const;
@@ -322,7 +322,7 @@ const AteliersDuFutur = () => {
             <div className="relative">
               <div className="aspect-[4/5] overflow-hidden rounded-lg border border-border/60 shadow-elevated bg-card">
                 <img
-                  src={heroPhoto.url}
+                  src={heroPhoto}
                   alt="Carte illustrée des Ateliers du Futur — scénario Payer pour publier, catégorie Politique."
                   className="w-full h-full object-cover"
                   loading="eager"

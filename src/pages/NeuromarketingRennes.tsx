@@ -5,8 +5,8 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import glennPortrait from "@/assets/glenn-portrait.jpg.asset.json";
-import confNeuro from "@/assets/conf-neuromarketing-rennes.png.asset.json";
+import glennPortrait from "@/assets/glenn-portrait.jpg";
+import confNeuro from "@/assets/conf-neuromarketing-rennes.png";
 
 const faqs = [
   {
@@ -145,7 +145,7 @@ const NeuromarketingRennes = () => {
             <div className="relative">
               <div className="aspect-[4/5] overflow-hidden rounded-lg border border-border/60 shadow-elevated bg-card">
                 <img
-                  src={confNeuro.url}
+                  src={confNeuro}
                   alt="Glenn Le Bourhis en conférence neuromarketing à Rennes"
                   className="w-full h-full object-cover"
                 />

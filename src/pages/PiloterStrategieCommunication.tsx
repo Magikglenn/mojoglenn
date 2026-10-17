@@ -4,9 +4,9 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import glennPitch from "@/assets/glenn-pitch-strategie.jpg.asset.json";
-import atelierAbea from "@/assets/atelier-branding-abea.jpg.asset.json";
-import glennAtelier from "@/assets/glenn-atelier-equipe.jpg.asset.json";
+import glennPitch from "@/assets/glenn-pitch-strategie.jpg";
+import atelierAbea from "@/assets/atelier-branding-abea.jpg";
+import glennAtelier from "@/assets/glenn-atelier-equipe.jpg";
 
 const rows = [
   {
@@ -293,20 +293,20 @@ const PiloterStrategieCommunication = () => {
             <section className="mb-14" aria-label="Photos d'interventions">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <img
-                  src={glennPitch.url}
+                  src={glennPitch}
                   alt="Glenn Le Bourhis animant une session de travail sur le pitch et le neuromarketing"
                   loading="eager"
                   className="w-full h-full min-h-[280px] md:min-h-[420px] object-cover rounded-xl"
                 />
                 <div className="grid grid-cols-1 gap-4">
                   <img
-                    src={atelierAbea.url}
+                    src={atelierAbea}
                     alt="Atelier de travail branding animé par Glenn Le Bourhis en entreprise"
                     loading="lazy"
                     className="w-full h-full min-h-[200px] object-cover rounded-xl"
                   />
                   <img
-                    src={glennAtelier.url}
+                    src={glennAtelier}
                     alt="Glenn Le Bourhis en intervention auprès d'une équipe"
                     loading="lazy"
                     className="w-full h-full min-h-[200px] object-cover rounded-xl"
@@ -389,7 +389,7 @@ const PiloterStrategieCommunication = () => {
             {/* IMAGE DE CONCLUSION */}
             <section className="mt-16" aria-label="Illustration conclusion">
               <img
-                src={atelierAbea.url}
+                src={atelierAbea}
                 alt="Atelier de travail branding animé par Glenn Le Bourhis en entreprise"
                 loading="lazy"
                 className="w-full rounded-xl object-cover max-h-[420px]"

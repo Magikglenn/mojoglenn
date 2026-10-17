@@ -4,8 +4,8 @@ import { ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import atelierFuturHero from "@/assets/ateliers-hero-payer-publier.png.asset.json";
-import atelierPitchHero from "@/assets/atelier-pitch-decisif-rennes.jpg.asset.json";
+import atelierFuturHero from "@/assets/ateliers-hero-payer-publier.png";
+import atelierPitchHero from "@/assets/atelier-pitch-decisif-rennes.jpg";
 
 const ateliers = [
   {
@@ -13,14 +13,14 @@ const ateliers = [
     description:
       "Un atelier de prospective illustré pour explorer les futurs possibles de votre marché et embarquer vos équipes dans l'innovation.",
     href: "/ateliers-du-futur",
-    image: atelierFuturHero.url,
+    image: atelierFuturHero,
   },
   {
     title: "Atelier Pitch Décisif",
     description:
       "Duo neuromarketing + éloquence pour transformer votre pitch en machine de guerre. Méthode des 10 Piliers, à Rennes.",
     href: "/offres/ateliers/pitch-decisif",
-    image: atelierPitchHero.url,
+    image: atelierPitchHero,
   },
 ];
 

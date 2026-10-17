@@ -14,10 +14,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { supabase } from "@/integrations/supabase/client";
-import atelierPhoto from "@/assets/atelier-pitch-decisif-rennes.jpg.asset.json";
-import glennPitch from "@/assets/glenn-pitch-neuromarketing.jpg.asset.json";
-import jeanProfil from "@/assets/jean-fresneau-profil.jpg.asset.json";
-import glennJeanPitch2 from "@/assets/glenn-jean-pitch-2.jpg.asset.json";
+import atelierPhoto from "@/assets/atelier-pitch-decisif-rennes.jpg";
+import glennPitch from "@/assets/glenn-pitch-neuromarketing.jpg";
+import jeanProfil from "@/assets/jean-fresneau-profil.jpg";
+import glennJeanPitch2 from "@/assets/glenn-jean-pitch-2.jpg";
 
 const piliers = [
   { n: 1, title: "Simplicité", text: "Une seule idée forte. Compréhension immédiate. Si on doit réfléchir pour comprendre, c'est déjà perdu." },
@@ -175,12 +175,12 @@ const AtelierPitchDecisif = () => {
               </div>
               <div className="relative w-full aspect-square md:aspect-[5/4]">
                 <img
-                  src={atelierPhoto.url}
+                  src={atelierPhoto}
                   alt="Atelier pitch décisif à Rennes — duo neuromarketing et éloquence"
                   className="absolute top-0 left-0 w-[75%] aspect-video object-cover rounded-2xl shadow-2xl rotate-[-3deg] z-10"
                 />
                 <img
-                  src={glennJeanPitch2.url}
+                  src={glennJeanPitch2}
                   alt="Glenn Le Bourhis et Jean Fresneau pendant l'atelier pitch"
                   className="absolute bottom-0 right-0 w-[70%] aspect-[4/3] object-cover rounded-2xl shadow-2xl rotate-[4deg] z-20 border-4 border-background"
                 />
@@ -243,7 +243,7 @@ const AtelierPitchDecisif = () => {
               {/* Glenn */}
               <div className="bg-card rounded-2xl border border-border/50 overflow-hidden">
                 <img
-                  src={glennPitch.url}
+                  src={glennPitch}
                   alt="Glenn Le Bourhis, consultant neuromarketing"
                   className="w-full aspect-[4/3] object-cover"
                 />
@@ -269,7 +269,7 @@ const AtelierPitchDecisif = () => {
               {/* Jean */}
               <div className="bg-card rounded-2xl border border-border/50 overflow-hidden">
                 <img
-                  src={jeanProfil.url}
+                  src={jeanProfil}
                   alt="Jean Fresneau, spécialiste de l'éloquence"
                   className="w-full aspect-[4/3] object-cover object-top"
                 />

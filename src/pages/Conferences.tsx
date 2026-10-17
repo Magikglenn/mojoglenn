@@ -11,9 +11,9 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import bullshitCover from "@/assets/bullshit-couv-levitation.png.asset.json";
-import glennPortrait from "@/assets/glenn-portrait.jpg.asset.json";
-import glennConference from "@/assets/glenn-conference-iscom.jpg.asset.json";
+import bullshitCover from "@/assets/bullshit-couv-levitation.png";
+import glennPortrait from "@/assets/glenn-portrait.jpg";
+import glennConference from "@/assets/glenn-conference-iscom.jpg";
 
 const conferences = [
   {
@@ -193,7 +193,7 @@ const Conferences = () => {
             <div className="relative">
               <div className="aspect-[4/5] overflow-hidden rounded-lg border border-border/60 shadow-elevated bg-card">
                 <img
-                  src={glennPortrait.url}
+                  src={glennPortrait}
                   alt="Glenn Le Bourhis, conférencier"
                   className="w-full h-full object-cover"
                 />
@@ -215,7 +215,7 @@ const Conferences = () => {
               <div className="relative">
                 <div className="aspect-[3/4] max-w-sm mx-auto overflow-hidden rounded-lg">
                   <img
-                    src={bullshitCover.url}
+                    src={bullshitCover}
                     alt="Couverture du livre Bullshit Marketing de Glenn Le Bourhis"
                     className="w-full h-full object-cover"
                   />
@@ -347,7 +347,7 @@ const Conferences = () => {
               <figure className="bg-background border border-border/60 rounded-lg overflow-hidden shadow-card">
                 <div className="aspect-[16/9] overflow-hidden">
                   <img
-                    src={glennConference.url}
+                    src={glennConference}
                     alt="Glenn Le Bourhis en conférence au Forum ISCOM"
                     className="w-full h-full object-cover"
                   />

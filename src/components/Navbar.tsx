@@ -38,6 +38,7 @@ const navItems: NavItem[] = [
       { label: "Neuromarketing Rennes", href: "/neuromarketing-rennes" },
     ],
   },
+  { label: "Livre", href: "/livre", type: "route" },
   { label: "FAQ", href: "#faq", type: "anchor" },
 ];
 

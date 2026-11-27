@@ -77,6 +77,9 @@ export const Footer = () => {
               <Link to="/conferences" className="block text-muted-foreground hover:text-accent transition-colors">
                 Conférences
               </Link>
+              <Link to="/livre" className="block text-muted-foreground hover:text-accent transition-colors">
+                Livre Bullshit Marketing
+              </Link>
               <Link
                 to="/neuromarketing-rennes"
                 className="block text-muted-foreground hover:text-accent transition-colors"

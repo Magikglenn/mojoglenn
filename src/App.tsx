@@ -8,6 +8,7 @@ import MentionsLegales from "./pages/MentionsLegales";
 import APropos from "./pages/APropos";
 import AteliersDuFutur from "./pages/AteliersDuFutur";
 import Unsubscribe from "./pages/Unsubscribe";
+import Livre from "./pages/Livre";
 import Conferences from "./pages/Conferences";
 import NeuromarketingRennes from "./pages/NeuromarketingRennes";
 import AteliersIndex from "./pages/AteliersIndex";
@@ -30,6 +31,7 @@ const App = () => (
           <Route path="/ateliers-du-futur" element={<AteliersDuFutur />} />
           <Route path="/prospective" element={<AteliersDuFutur />} />
           <Route path="/unsubscribe" element={<Unsubscribe />} />
+          <Route path="/livre" element={<Livre />} />
           <Route path="/conferences" element={<Conferences />} />
           <Route path="/neuromarketing-rennes" element={<NeuromarketingRennes />} />
           <Route path="/offres/ateliers" element={<AteliersIndex />} />

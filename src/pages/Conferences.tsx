@@ -227,7 +227,7 @@ const Conferences = () => {
                   Le livre
                 </span>
                 <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight">
-                  Bullshit Marketing — <span className="highlight-box">On vous raconte des histoires</span>
+                  Bullshit Marketing — <span className="highlight-box">Pourquoi votre cerveau adore les mythos</span>
                 </h2>
                 <p className="text-lg text-accent font-semibold mb-6">
                   Études, matrices, citations, rumeurs… ce qu'il faut savoir aujourd'hui pour faire du bon marketing.
@@ -248,8 +248,11 @@ const Conferences = () => {
                 <div className="flex flex-wrap items-center gap-3 mt-8">
                   <span className="inline-flex items-center gap-2 bg-background border border-border/60 rounded-full px-4 py-2 text-sm text-muted-foreground">
                     <BookOpen className="w-4 h-4 text-accent" />
-                    Essai grand public — 188 pages
+                    Éditions Prochain Chapitre · Sortie en janvier 2027 · 22,90 € TTC
                   </span>
+                  <Button asChild variant="hero" size="lg">
+                    <Link to="/livre">Découvrir le livre</Link>
+                  </Button>
                 </div>
                 <p className="mt-8 text-lg text-foreground font-semibold">
                   Et si on en parlait en vrai, devant votre équipe&nbsp;?

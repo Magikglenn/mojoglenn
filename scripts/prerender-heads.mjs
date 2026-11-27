@@ -60,6 +60,13 @@ const PAGES = [
     description:
       "Interne, freelance, agence, dircom externalisé, consultant : comparatif honnête des 6 modèles pour piloter sa stratégie de communication, avec budgets sourcés (Malt, La Fabrique du Net).",
   },
+  {
+    path: "/livre",
+    title: "Bullshit Marketing — Le livre de Glenn Le Bourhis",
+    description:
+      "Pourquoi votre cerveau adore les mythos. Découvrez Bullshit Marketing de Glenn Le Bourhis, lisez un extrait et précommandez le livre.",
+    image: `${SITE}/__l5e/assets-v1/a3f77db8-396b-4057-bd97-27d0c980ad5f/livre-og.jpg`,
+  },
 ];
 
 function esc(s) {
@@ -71,11 +78,11 @@ function esc(s) {
 }
 
 // Construit le bloc <head> SEO/OG pour une page.
-function headBlock({ path, title, description }) {
+function headBlock({ path, title, description, image }) {
   const url = path === "/" ? `${SITE}/` : `${SITE}${path}`;
   const t = esc(title);
   const d = esc(description);
-  const img = esc(DEFAULT_IMAGE);
+  const img = esc(image || DEFAULT_IMAGE);
   return `    <title>${t}</title>
     <meta name="description" content="${d}" />
     <link rel="canonical" href="${url}" />

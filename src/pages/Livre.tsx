@@ -14,7 +14,10 @@ import podcastImg from "@/assets/livre-podcast-micro.webp.asset.json";
 import ogImg from "@/assets/og.jpg.asset.json";
 
 const PDF_URL = "/downloads/bullshit-marketing-extrait-10-pages.pdf";
-const OG_URL = `https://glenn.bzh${ogImg.url}`;
+// glenn.bzh is hosted on Netlify, which does not serve Lovable's asset route.
+// Keep the original asset pointers and resolve them on the published Lovable host.
+const assetUrl = (asset: { url: string }) => new URL(asset.url, "https://mojoglenn.lovable.app").href;
+const OG_URL = assetUrl(ogImg);
 
 const stores = [
   { label: "Précommander chez Fnac", href: "https://www.fnac.com/a23808483/Glenn-Le-Bourhis-Bullshit-Marketing" },
@@ -81,7 +84,7 @@ const Livre = () => (
               <Button asChild variant="outline" size="lg" className={focusRing}><a href={PDF_URL} target="_blank" rel="noopener noreferrer"><FileText className="w-4 h-4" /> Lire les 10 premières pages</a></Button>
             </div>
           </div>
-          <img src={heroImg.url} alt="Pile de livres Bullshit Marketing et un exemplaire debout, couverture visible, sur fond de studio bleu" width={1672} height={941} className="w-full h-auto rounded-2xl shadow-2xl" fetchPriority="high" />
+          <img src={assetUrl(heroImg)} alt="Pile de livres Bullshit Marketing et un exemplaire debout, couverture visible, sur fond de studio bleu" width={1672} height={941} className="w-full h-auto rounded-2xl shadow-2xl" fetchPriority="high" />
         </div>
       </section>
 
@@ -96,7 +99,7 @@ const Livre = () => (
               <p>Une mise à jour honnête et documentée sur une meilleure façon de faire ce métier.</p>
             </div>
           </div>
-          <img src={secretImg.url} alt="Le livre Bullshit Marketing en studio avec l’accroche « Le secret du marketing »" width={1122} height={1402} loading="lazy" className="w-full max-w-md lg:max-w-lg mx-auto h-auto rounded-2xl shadow-xl" />
+          <img src={assetUrl(secretImg)} alt="Le livre Bullshit Marketing en studio avec l’accroche « Le secret du marketing »" width={1122} height={1402} loading="lazy" className="w-full max-w-md lg:max-w-lg mx-auto h-auto rounded-2xl shadow-xl" />
         </div>
       </section>
 
@@ -119,7 +122,7 @@ const Livre = () => (
               </ul>
               <Button asChild variant="hero" size="lg" className={`mt-10 ${focusRing}`}><a href="#extrait">Découvrir les premières pages <ArrowRight className="w-4 h-4" /></a></Button>
             </div>
-            <img src={moucheImg.url} alt="Affiche Bullshit Marketing illustrée par la mouche dans l’urinoir, avec titre, prix et mention de sortie" width={1080} height={1350} loading="lazy" className="w-full max-w-md mx-auto h-auto rounded-2xl shadow-xl" />
+            <img src={assetUrl(moucheImg)} alt="Affiche Bullshit Marketing illustrée par la mouche dans l’urinoir, avec titre, prix et mention de sortie" width={1080} height={1350} loading="lazy" className="w-full max-w-md mx-auto h-auto rounded-2xl shadow-xl" />
           </div>
         </div>
       </section>
@@ -134,14 +137,14 @@ const Livre = () => (
           <Dialog>
             <DialogTrigger asChild>
               <button type="button" className={`group relative block w-full max-w-5xl mx-auto rounded-2xl overflow-hidden shadow-2xl ${focusRing}`} aria-label="Agrandir l’aperçu de la double page sur l’invention du petit-déjeuner américain">
-                <img src={ouvertImg.url} alt="Double page intérieure de Bullshit Marketing consacrée à l’invention du petit-déjeuner américain" width={1920} height={1280} loading="lazy" className="w-full h-auto" />
+                <img src={assetUrl(ouvertImg)} alt="Double page intérieure de Bullshit Marketing consacrée à l’invention du petit-déjeuner américain" width={1920} height={1280} loading="lazy" className="w-full h-auto" />
                 <span className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-background/90 px-4 py-2 text-sm font-semibold text-foreground"><Expand className="w-4 h-4" /> Agrandir</span>
               </button>
             </DialogTrigger>
             <DialogContent className="max-w-[95vw] w-auto p-2 sm:p-4 bg-background border-border [&>button:last-child]:hidden">
               <DialogTitle className="sr-only">Aperçu intérieur du livre</DialogTitle>
               <DialogDescription className="sr-only">Double page sur l’invention du petit-déjeuner américain.</DialogDescription>
-              <img src={ouvertImg.url} alt="Double page intérieure de Bullshit Marketing consacrée à l’invention du petit-déjeuner américain" className="max-h-[85vh] w-auto h-auto mx-auto" />
+              <img src={assetUrl(ouvertImg)} alt="Double page intérieure de Bullshit Marketing consacrée à l’invention du petit-déjeuner américain" className="max-h-[85vh] w-auto h-auto mx-auto" />
               <DialogClose asChild>
                 <Button variant="hero" size="sm" className={`absolute top-3 right-3 ${focusRing}`} aria-label="Fermer l’aperçu"><X className="w-4 h-4" /> Fermer</Button>
               </DialogClose>
@@ -157,7 +160,7 @@ const Livre = () => (
       <section className="py-20 lg:py-28">
         <div className="container mx-auto px-6 grid lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-16 items-center">
           <div className="max-w-sm sm:max-w-md mx-auto w-full aspect-[4/5] lg:aspect-[5/6] rounded-2xl overflow-hidden shadow-xl">
-            <img src={auteurImg.url} alt="Glenn Le Bourhis, auteur, assis dans un fauteuil bleu sur fond bleu" width={1536} height={1920} loading="lazy" className="w-full h-full object-cover object-bottom" />
+            <img src={assetUrl(auteurImg)} alt="Glenn Le Bourhis, auteur, assis dans un fauteuil bleu sur fond bleu" width={1536} height={1920} loading="lazy" className="w-full h-full object-cover object-bottom" />
           </div>
           <div className="max-w-xl">
             <span className="text-accent font-semibold text-sm uppercase tracking-[0.2em] mb-5 block">L’auteur</span>
@@ -175,7 +178,7 @@ const Livre = () => (
       {/* CONVERSATION */}
       <section className="pb-20 lg:pb-28">
         <div className="container mx-auto px-6">
-          <img src={podcastImg.url} alt="Le livre Bullshit Marketing à côté d’un micro de podcast, avec le texte « Pourquoi votre cerveau adore les mythos »" width={1672} height={941} loading="lazy" className="w-full h-auto rounded-2xl shadow-2xl" />
+          <img src={assetUrl(podcastImg)} alt="Le livre Bullshit Marketing à côté d’un micro de podcast, avec le texte « Pourquoi votre cerveau adore les mythos »" width={1672} height={941} loading="lazy" className="w-full h-auto rounded-2xl shadow-2xl" />
           <div className="max-w-2xl mx-auto text-center mt-10">
             <p className="text-xl text-foreground leading-relaxed mb-6">Vous animez un podcast, organisez une rencontre ou cherchez un intervenant ? Parlons storytelling, idées reçues et marketing.</p>
             <Link to="/conferences#contact-conference" className={`inline-flex items-center gap-2 text-accent font-semibold text-lg hover:underline rounded ${focusRing}`}>Parlons-en <ArrowRight className="w-4 h-4" /></Link>

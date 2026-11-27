@@ -65,7 +65,10 @@ const PAGES = [
     title: "Bullshit Marketing — Le livre de Glenn Le Bourhis",
     description:
       "Pourquoi votre cerveau adore les mythos. Découvrez Bullshit Marketing de Glenn Le Bourhis, lisez un extrait et précommandez le livre.",
-    image: `${SITE}/__l5e/assets-v1/a3f77db8-396b-4057-bd97-27d0c980ad5f/livre-og.jpg`,
+    image: new URL(
+      JSON.parse(readFileSync("src/assets/og.jpg.asset.json", "utf8")).url,
+      "https://mojoglenn.lovable.app",
+    ).href,
   },
 ];
 

@@ -12,15 +12,9 @@ const avantPitch =
   "Bonjour à tous, je m'appelle Pierrick Roinson, dirigeant de la société Carpe Diem, basée à Saint-Gilles, et je suis formateur dans l'assistance aux PMR dans les transports, le maritime, le secours et les ERP. Nous avons conçu et breveté auprès de l'INPI en 2025 MobiSafe, un dispositif de transfert manuel innovant, ergonomique et polyvalent, inspiré du lève-personne, en toile polyester enduite haute résistance, doté de 10 poignées préformées, d'une charge admissible de 140 kg pour un poids inférieur à 2 kg. Il permet d'optimiser les transferts lit-fauteuil, fauteuil-fauteuil et le relevage en espace contraint, tout en limitant les TMS des aidants, sans machine, sans batterie et sans compresseur. Le marché est exponentiel : 650 000 utilisateurs de fauteuil roulant manuel, un marché du grand âge de 30 milliards d'euros, et 90 % des maladies professionnelles liées aux TMS. Nos cibles sont les EHPAD, le secteur hospitalier, les SDIS, les ambulanciers, le transport aérien, les collectivités, les particuliers, les aidants, l'hôtellerie et le handisport. Nous cherchons des partenaires pour accélérer l'industrialisation, obtenir l'inscription LPPR et nous déployer au niveau national, européen et mondial. N'hésitez pas à me contacter. Merci.";
 
 const apresPitch = [
-  "Qui, ici, a un parent âgé ?", "Un jour, il tombera.", "Dans la salle de bain, entre la baignoire et le lavabo.",
-  "Et vous serez deux, à genoux, à essayer de le relever par les bras, par le pantalon.", "Lui aura mal.", "Vous aussi.",
-  "Je m'appelle Pierrick.", "Depuis plus de vingt ans, je travaille avec ceux qui portent les autres : pompiers, ambulanciers, agents d'aéroport.",
-  "Ce geste, je l'ai vu partout.", "Alors j'ai créé MobiSafe.", "MobiSafe, c'est le brancard de poche.", "Vous en avez un chez vous.",
-  "Et le jour où ça arrive, vous êtes content de l'avoir.", "C'est un harnais.", "Il pèse le poids de deux paquets de sucre.", "Il tient dans un sac.",
-  "Il est prêt en 30 secondes, là où un lève-personne électrique demande souvent vingt minutes d'attente, au sol.",
-  "Il passe partout : la salle de bain, l'escalier, la cabine d'avion.", "Un lève-personne coûte entre 1 500 et 5 000 euros.", "MobiSafe, 499.",
-  "Pour un employeur, un seul arrêt de travail pour mal de dos coûte déjà des milliers d'euros.", "Il équipe déjà des aéroports et des ambulanciers.",
-  "Il est breveté.", "Et il est fabriqué ici, en Ille-et-Vilaine.", "MobiSafe.", "Le brancard de poche.",
+  "Qui, ici, a un parent âgé ? Un jour, il tombera. Dans la salle de bain, entre la baignoire et le lavabo. Et vous serez deux, à genoux, à essayer de le relever par les bras, par le pantalon. Lui aura mal. Vous aussi.",
+  "Je m'appelle Pierrick. Depuis plus de vingt ans, je travaille avec ceux qui portent les autres : pompiers, ambulanciers, agents d'aéroport. Ce geste, je l'ai vu partout. Alors j'ai créé MobiSafe. MobiSafe, c'est le brancard de poche. Vous en avez un chez vous. Et le jour où ça arrive, vous êtes content de l'avoir. C'est un harnais. Il pèse le poids de deux paquets de sucre. Il tient dans un sac. Il est prêt en 30 secondes, là où un lève-personne électrique demande souvent vingt minutes d'attente, au sol. Il passe partout : la salle de bain, l'escalier, la cabine d'avion.",
+  "Un lève-personne coûte entre 1 500 et 5 000 euros. MobiSafe, 499. Pour un employeur, un seul arrêt de travail pour mal de dos coûte déjà des milliers d'euros. Il équipe déjà des aéroports et des ambulanciers. Il est breveté. Et il est fabriqué ici, en Ille-et-Vilaine. MobiSafe. Le brancard de poche.",
 ];
 
 const Label = ({ children, tone = "vert" }: { children: React.ReactNode; tone?: "vert" | "gris" }) => (
@@ -132,7 +126,7 @@ export const OffersSection = () => {
               </div>
               <div className="p-7">
                 <Label>Après</Label>
-                <div className="space-y-2 text-[17px] text-foreground leading-relaxed">
+                <div className="space-y-3 text-sm text-foreground leading-relaxed">
                   {apresPitch.map((l, i) => <p key={i}>{l}</p>)}
                 </div>
               </div>

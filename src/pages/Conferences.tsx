@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { ArrowLeft, ArrowRight, BookOpen, Brain, Mail, Mic2, Phone, Sparkles, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Brain, Mail, Mic2, Phone, Sparkles, Users } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -13,9 +13,11 @@ import { toast } from "@/hooks/use-toast";
 import { offerTerms } from "@/lib/offer-terms";
 import { conferenceContactSchema, isEmailQueued } from "@/lib/contact-validation";
 import { supabase } from "@/integrations/supabase/client";
-import bullshitCover from "@/assets/bullshit-couv-levitation.png";
 import glennPortrait from "@/assets/glenn-portrait.jpg";
 import glennConference from "@/assets/glenn-conference-iscom.jpg";
+import glennCartelAsset from "@/assets/conference-cartel.jpg.asset.json";
+
+const glennCartel = new URL(glennCartelAsset.url, "https://mojoglenn.lovable.app").href;
 
 const conferences = [
   {
@@ -182,60 +184,6 @@ const Conferences = () => {
           </section>
         </div>
 
-        {/* LIVRE */}
-        <section className="py-24 lg:py-32 bg-card">
-          <div className="container mx-auto px-6">
-            <div className="grid lg:grid-cols-[0.85fr_1.15fr] gap-12 lg:gap-16 items-center">
-              <div className="relative">
-                <div className="aspect-[3/4] max-w-sm mx-auto overflow-hidden rounded-lg">
-                  <img
-                    src={bullshitCover}
-                    alt="Couverture du livre Bullshit Marketing de Glenn Le Bourhis"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <span className="text-accent font-semibold text-sm uppercase tracking-[0.2em] mb-6 block">
-                  Le livre
-                </span>
-                <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight">
-                  Bullshit Marketing — <span className="highlight-box">Pourquoi votre cerveau adore les mythos</span>
-                </h2>
-                <p className="text-lg text-accent font-semibold mb-6">
-                  Études, matrices, citations, rumeurs… ce qu'il faut savoir aujourd'hui pour faire du bon marketing.
-                </p>
-                <div className="space-y-5 text-lg text-muted-foreground leading-relaxed">
-                  <p>
-                    Et si la moitié de ce qu'on vous a enseigné sur le marketing était faux&nbsp;? Pyramide de Maslow,
-                    cerveau reptilien, citations de Simon Sinek, les fameux 95&nbsp;% de décisions irrationnelles… Glenn
-                    a utilisé tous ces outils, les a enseignés, y a cru. Puis il a creusé.
-                  </p>
-                  <p>
-                    <strong className="text-foreground">Bullshit Marketing</strong> est le résultat de cette enquête :
-                    un décryptage documenté — et plein d'humour — de tout ce qu'on raconte dans le marketing, et qui ne
-                    tient pas vraiment la route. Mais ce n'est pas un livre cynique. Au milieu du tri, certaines vérités
-                    résistent&nbsp;: le storytelling, la confiance, l'écoute profonde.
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center gap-3 mt-8">
-                  <span className="inline-flex items-center gap-2 bg-background border border-border/60 rounded-full px-4 py-2 text-sm text-muted-foreground">
-                    <BookOpen className="w-4 h-4 text-accent" />
-                    Éditions Prochain Chapitre · Sortie en janvier 2027 · 22,90 € TTC
-                  </span>
-                  <Button asChild variant="hero" size="lg">
-                    <Link to="/livre">Découvrir le livre</Link>
-                  </Button>
-                </div>
-                <p className="mt-8 text-lg text-foreground font-semibold">
-                  Et si on en parlait en vrai, devant votre équipe&nbsp;?
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* CONFÉRENCES */}
         <section id="conferences" className="py-24 lg:py-32">
           <div className="container mx-auto px-6">
@@ -320,7 +268,7 @@ const Conferences = () => {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-1 gap-5 max-w-4xl">
+            <div className="grid md:grid-cols-2 gap-5 max-w-5xl">
               <figure className="bg-background border border-border/60 rounded-lg overflow-hidden shadow-card">
                 <div className="aspect-[16/9] overflow-hidden">
                   <img
@@ -331,6 +279,18 @@ const Conferences = () => {
                 </div>
                 <figcaption className="px-4 py-3 text-sm text-muted-foreground">
                   Glenn en conférence — Forum ISCOM.
+                </figcaption>
+              </figure>
+              <figure className="bg-background border border-border/60 rounded-lg overflow-hidden shadow-card">
+                <div className="aspect-[16/9] overflow-hidden">
+                  <img
+                    src={glennCartel}
+                    alt="Glenn Le Bourhis en conférence devant un public au Cartel"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <figcaption className="px-4 py-3 text-sm text-muted-foreground">
+                  Glenn en conférence — Le Cartel.
                 </figcaption>
               </figure>
             </div>

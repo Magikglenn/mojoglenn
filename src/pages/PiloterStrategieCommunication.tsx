@@ -27,7 +27,7 @@ const rows = [
     n: "3",
     model: "Le consultant-opérateur (MOJO)",
     who: "Stratégie qui doit s'appliquer au quotidien",
-    budget: "Dès 600€ HT (audit) / 800€ HT/mois (coaching)",
+    budget: "Atelier Positionnement : 590 € HT / accompagnement 6 mois sur devis",
     flaw: "Seul, pas de banc de profils permanent",
   },
   {
@@ -113,7 +113,7 @@ const blocks: Block[] = [
     lines: [
       { label: "Verdict", text: "un stratège qui reste jusqu'à ce que ça s'applique vraiment, avec la souplesse d'un indépendant et la culture créative d'une agence." },
       { label: "Pour qui ?", text: "Des dirigeants et des équipes qui veulent une stratégie qui infuse dans le quotidien — pas juste un document remis en fin de mission. Des entreprises en pleine transformation (marque employeur, prise de parole, storytelling) qui veulent que leurs équipes progressent, pas seulement qu'un prestataire produise à leur place." },
-      { label: "Format", text: "d'une mission one-shot (cadrage, audit) à l'accompagnement long — à partir de 800€ HT/mois pour 4h de base, jusqu'à 4h/semaine sur les formules denses. Ateliers d'une demi-journée à une journée, séminaires jusqu'à 2 jours, hackathons de 3 jours. En entreprise ou à distance, rythme ajustable." },
+      { label: "Format", text: "Atelier Positionnement d'une demi-journée à 590 € HT, puis accompagnement sur mesure sur 6 mois, sur devis. Chaque mois : un atelier en présentiel et un point de 45 minutes. Ateliers, séminaires et hackathons selon le projet." },
       {
         label: "Profondeur d'expertise",
         text: (
@@ -125,7 +125,7 @@ const blocks: Block[] = [
         ),
       },
       { label: "Autonomie de sourcing", text: "en indépendant, liberté de choisir le meilleur prestataire externe pour chaque brique du projet, sans avoir à rentabiliser une équipe interne fixe." },
-      { label: "Repère budget sourcé", text: "audit 3 jours dès 600€ HT, coaching mensuel dès 800€ HT." },
+      { label: "Repère budget sourcé", text: "Atelier Positionnement : 590 € HT. Accompagnement sur mesure sur 6 mois : sur devis." },
       { label: "Défaut assumé", text: "seul, pas de banc de profils mobilisables en permanence comme une agence installée. Sur un dispositif qui demande plusieurs métiers en simultané, MOJO compose une équipe sur-mesure via son réseau plutôt que de la sortir d'un organigramme déjà en place." },
     ],
   },
@@ -174,7 +174,7 @@ const articleSchema = {
   description:
     "Comparatif honnête des 6 modèles pour piloter la stratégie de communication d'une entreprise, avec repères de budget sourcés.",
   datePublished: "2026-09-04",
-  dateModified: "2026-09-04",
+  dateModified: "2026-12-04",
   author: { "@type": "Person", name: "Glenn Le Bourhis", url: "https://glenn.bzh/a-propos" },
   publisher: { "@type": "Organization", name: "MOJO", url: "https://glenn.bzh" },
 };
@@ -195,48 +195,9 @@ const itemListSchema = {
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Quelle est la différence entre un consultant en communication et une agence de communication ?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Une agence apporte une capacité de production en équipe, avec un budget de projet médian de 10 000 à 12 500€ pour une PME. Un consultant indépendant offre un interlocuteur unique, plus de souplesse de format, et un ticket d'entrée souvent plus bas, mais sans équipe de production interne.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Combien coûte un directeur de communication externalisé ?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Entre 3 500 et 15 000€ HT par mois selon le nombre de jours d'intervention par semaine, avec un TJM médian autour de 850€.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Faut-il un accompagnement en communication quand on est une petite entreprise ?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Pas toujours au démarrage. Le coût caché de la gestion en interne, c'est le temps du dirigeant et l'absence de recul extérieur. Un accompagnement devient pertinent dès qu'un vrai enjeu de positionnement apparaît.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Quel est le tarif d'un freelance en communication ?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Entre 286 et 391€ par jour selon l'expérience pour un profil généraliste, entre 0 et 7 ans d'expérience.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Qu'est-ce qu'un consultant-opérateur en communication ?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Un consultant qui combine stratégie et déploiement terrain, et qui reste jusqu'à ce que la stratégie s'applique concrètement dans les équipes, contrairement à un consultant expert en mission ponctuelle.",
-      },
-    },
-  ],
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
 };
 
 const PiloterStrategieCommunication = () => {
@@ -276,7 +237,7 @@ const PiloterStrategieCommunication = () => {
             </h1>
 
             <p className="text-sm text-muted-foreground border-l-2 border-accent pl-4 mb-10">
-              Dernière mise à jour : 4 septembre 2026 — cette page est révisée régulièrement, les repères de budget et
+              Dernière mise à jour : 4 décembre 2026 — cette page est révisée régulièrement, les repères de budget et
               de marché évoluent.
             </p>
 

@@ -29,11 +29,13 @@ const navItems: NavItem[] = [
         label: "Ateliers",
         children: [
           { label: "Tous les ateliers", href: "/offres/ateliers" },
+          { label: "Positionnement", href: "/offres/ateliers/positionnement" },
           { label: "Ateliers du Futur", href: "/ateliers-du-futur" },
           { label: "Pitch Décisif", href: "/offres/ateliers/pitch-decisif" },
         ],
       },
       { label: "Conférences", href: "/conferences" },
+      { label: "Identité visuelle", href: "/offres/creation-identite-visuelle" },
       { label: "Consulting", href: "/#offers" },
       { label: "Neuromarketing Rennes", href: "/neuromarketing-rennes" },
     ],
@@ -81,6 +83,24 @@ export const Navbar = () => {
   }, [isMobileMenuOpen]);
 
 
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpenDropdown(null);
+      setOpenSubmenu(null);
+      setIsMobileMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previous; };
+  }, [isMobileMenuOpen]);
+
   const scrollToSection = (href: string) => {
     if (location.pathname !== "/") {
       navigate(`/${href}`);
@@ -119,6 +139,7 @@ export const Navbar = () => {
           onMouseEnter={() => setOpenSubmenu(key)}
         >
           <button
+            aria-expanded={isOpen}
             className="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
             onClick={() => setOpenSubmenu(isOpen ? null : key)}
           >
@@ -182,6 +203,7 @@ export const Navbar = () => {
       return (
         <div key={item.label} className="relative" ref={isOpen ? dropdownRef : undefined}>
           <button
+            aria-expanded={isOpen}
             onClick={() => {
               setOpenDropdown(isOpen ? null : item.label);
               setOpenSubmenu(null);
@@ -215,6 +237,7 @@ export const Navbar = () => {
       return (
         <div key={sub.label} className="flex flex-col">
           <button
+            aria-expanded={isOpen}
             onClick={() => toggleMobileGroup(key)}
             className="flex items-center justify-between text-muted-foreground hover:text-accent transition-colors text-left text-base font-semibold"
           >
@@ -282,6 +305,7 @@ export const Navbar = () => {
       return (
         <div key={item.label} className="flex flex-col">
           <button
+            aria-expanded={isOpen}
             onClick={() => setOpenDropdown(isOpen ? null : item.label)}
             className="flex items-center justify-between text-foreground hover:text-accent transition-colors text-left text-lg font-semibold"
           >
@@ -306,7 +330,7 @@ export const Navbar = () => {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-background/98 backdrop-blur-sm border-b border-border/50 py-4"
+          ? "bg-background/95 backdrop-blur-sm border-b border-border/50 py-4"
           : "bg-transparent py-6"
       }`}
     >
@@ -315,11 +339,11 @@ export const Navbar = () => {
           <img src={mojoLogo} alt="MOJO" className="h-8 md:h-10 w-auto invert" />
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden xl:flex items-center gap-8">
           {navItems.map((item) => renderNavItem(item))}
         </div>
 
-        <div className="hidden md:block">
+        <div className="hidden xl:block">
           <Button variant="hero" size="default" onClick={() => scrollToSection("#contact")} className="font-semibold">
             <img src={mojoVoodoo} alt="" className="w-5 h-5 opacity-70" style={{ filter: "brightness(0) saturate(100%) invert(23%) sepia(10%) saturate(746%) hue-rotate(213deg) brightness(95%) contrast(88%)" }} />
             Parlons de votre projet
@@ -327,16 +351,18 @@ export const Navbar = () => {
         </div>
 
         <button
-          className="md:hidden p-2 text-foreground shrink-0"
+          className="xl:hidden p-2 text-foreground shrink-0"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle menu"
+          aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-navigation"
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-background border-b border-border animate-fade-in">
+        <div id="mobile-navigation" className="xl:hidden absolute top-full left-0 right-0 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain bg-background border-b border-border">
           <div className="container mx-auto px-6 py-8 flex flex-col gap-6">
             {navItems.map((item) => renderMobileNavItem(item))}
             <Button variant="hero" size="lg" className="mt-4" onClick={() => scrollToSection("#contact")}>

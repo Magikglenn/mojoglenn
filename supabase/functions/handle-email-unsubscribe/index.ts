@@ -1,5 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
+import { unsubscribeTokenSchema } from '../_shared/unsubscribe-validation.ts'
 
 function jsonResponse(data: Record<string, unknown>, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -27,7 +28,7 @@ Deno.serve(async (req) => {
 
   // Extract token from query params (GET) or body (POST)
   const url = new URL(req.url)
-  let token: string | null = url.searchParams.get('token')
+  let token: unknown = url.searchParams.get('token')
 
   if (req.method === 'POST') {
     // Detect RFC 8058 one-click unsubscribe: POST with form-encoded body
@@ -58,9 +59,11 @@ Deno.serve(async (req) => {
     }
   }
 
-  if (!token) {
-    return jsonResponse({ error: 'Token is required' }, 400)
+  const validatedToken = unsubscribeTokenSchema.safeParse(token)
+  if (!validatedToken.success) {
+    return jsonResponse({ error: 'Invalid token' }, 400)
   }
+  token = validatedToken.data
 
   const supabase = createClient(supabaseUrl, supabaseServiceKey)
 
@@ -95,7 +98,7 @@ Deno.serve(async (req) => {
     .maybeSingle()
 
   if (updateError) {
-    console.error('Failed to mark token as used', { error: updateError, token })
+    console.error('Failed to mark token as used')
     return jsonResponse({ error: 'Failed to process unsubscribe' }, 500)
   }
 
@@ -113,13 +116,12 @@ Deno.serve(async (req) => {
 
   if (suppressError) {
     console.error('Failed to suppress email', {
-      error: suppressError,
-      email: tokenRecord.email,
+      failed: true,
     })
     return jsonResponse({ error: 'Failed to process unsubscribe' }, 500)
   }
 
-  console.log('Email unsubscribed', { email: tokenRecord.email })
+  console.log('Email unsubscribed')
 
   return jsonResponse({ success: true })
 })

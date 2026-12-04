@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { YouTubeThumbnail } from "@/components/YouTubeThumbnail";
+import { offerTerms } from "@/lib/offer-terms";
 import { portfolioVideos } from "@/lib/portfolio-videos";
 
 const supports = ["Un mail", "Une newsletter", "Un flyer", "Une plaquette", "Une page de site", "Une présentation", "Un pitch", "Un post LinkedIn"];
@@ -96,7 +97,7 @@ export const OffersSection = () => {
             <div className="flex flex-col gap-6">
               {[
                 { t: "Conférence SIMPLE!", s: "Le secret pour parler au cerveau.", d: "La méthode SCRIPTE a 7 lettres. Vous découvrez la première. Pour vos séminaires, réseaux et écoles.", p: "990 € HT", cta: "Voir la conférence", to: "/conferences" },
-                { t: "Atelier Pitch Décisif", s: "Convaincre en 3 minutes.", d: "Votre pitch évalué sur 10 critères, puis réécrit et répété. En solo ou jusqu'à 6 personnes.", p: "350 € ½ journée · 450 € journée", cta: "Découvrir l'atelier", to: "/offres/ateliers/pitch-decisif" },
+                { t: "Atelier Pitch Décisif", s: "Convaincre en 3 minutes.", d: "Votre pitch évalué sur 10 critères, puis réécrit et répété. En solo ou jusqu'à 6 personnes.", p: `${offerTerms.pitch.halfDay} € ½ journée · ${offerTerms.pitch.fullDay} € journée / personne`, cta: "Découvrir l'atelier", to: "/offres/ateliers/pitch-decisif" },
               ].map((c) => (
                 <article key={c.t} className="flex-1 bg-card rounded-lg border border-border/50 p-7 flex flex-col">
                   <h4 className="font-display text-xl font-bold text-foreground mb-2">{c.t}</h4>
@@ -187,7 +188,7 @@ export const OffersSection = () => {
 
             <article className="bg-card rounded-lg border border-border/50 p-7 flex flex-col">
               <h4 className="font-display text-xl font-bold text-foreground mb-2">Accompagnement communication sur mesure</h4>
-              <p className="text-accent font-semibold mb-6">6 mois pour que chaque support convainque.</p>
+              <p className="text-accent font-semibold mb-6">{offerTerms.supportMonths} mois pour que chaque support convainque.</p>
               <div className="space-y-4 mb-6">
                 <div className="bg-background rounded-md p-5">
                   <p className="font-display font-bold text-foreground mb-1">Construire</p>

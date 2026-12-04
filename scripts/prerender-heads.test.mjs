@@ -1,0 +1,25 @@
+import { test, expect } from "bun:test";
+import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { execFileSync } from "node:child_process";
+
+test("static page generation excludes unrelated FAQ and produces real 404 routing", () => {
+  const dir = mkdtempSync(join(tmpdir(), "mojo-heads-"));
+  try {
+    writeFileSync(join(dir, "index.html"), readFileSync("index.html", "utf8"));
+    execFileSync("node", ["scripts/prerender-heads.mjs"], { env: { ...process.env, PRERENDER_DIST_DIR: dir } });
+    const home = readFileSync(join(dir, "index.html"), "utf8");
+    const portfolio = readFileSync(join(dir, "offres/creation-identite-visuelle/index.html"), "utf8");
+    const legal = readFileSync(join(dir, "mentions-legales/index.html"), "utf8");
+    const redirects = readFileSync(join(dir, "_redirects"), "utf8");
+    expect(home.includes('"@type": "FAQPage"')).toBe(true);
+    expect(portfolio.includes('"@type": "FAQPage"')).toBe(false);
+    expect(legal.includes('href="https://glenn.bzh/mentions-legales"')).toBe(true);
+    expect(redirects.includes('/* /404.html 404')).toBe(true);
+    expect(redirects.includes('/* /index.html 200')).toBe(false);
+    expect(redirects.includes('/prospective /ateliers-du-futur 301')).toBe(true);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

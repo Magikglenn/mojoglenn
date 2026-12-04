@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,11 @@ import { Footer } from "@/components/Footer";
 const MentionsLegales = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Mentions légales et données personnelles | Glenn Le Bourhis</title>
+        <meta name="description" content="Mentions légales, hébergement et traitement des données personnelles du site de Glenn Le Bourhis, MOJO." />
+        <link rel="canonical" href="https://glenn.bzh/mentions-legales" />
+      </Helmet>
       <Navbar />
       <div className="container mx-auto px-6 pt-32 pb-16">
         <Button variant="ghost" asChild className="mb-8">
@@ -28,6 +34,7 @@ const MentionsLegales = () => {
             <p className="leading-relaxed">
               Glenn Le Bourhis<br />
               Consultant en communication et stratégie de marque<br />
+              SIRET : 440 400 851 000 67<br />
               Bretagne, France<br />
               Email : connexion@glenn.bzh<br />
               Téléphone : 06 81 49 98 40
@@ -39,8 +46,8 @@ const MentionsLegales = () => {
               Hébergement
             </h2>
             <p className="leading-relaxed">
-              Ce site est hébergé par Lovable.<br />
-              Pour plus d'informations, veuillez consulter : lovable.dev
+              Le site glenn.bzh est hébergé par Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis (<a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer" className="underline">netlify.com</a>).<br />
+              L'adresse mojoglenn.lovable.app et certains médias sont hébergés par Lovable. Les services de contact sont fournis par Lovable Cloud.
             </p>
           </section>
 
@@ -61,10 +68,13 @@ const MentionsLegales = () => {
               Données personnelles
             </h2>
             <p className="leading-relaxed">
-              Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez d'un droit d'accès, de rectification, de suppression et de portabilité de vos données personnelles.
+              Glenn Le Bourhis est responsable du traitement des informations transmises via les formulaires : nom, entreprise, email, téléphone et contenu de votre demande. Ces informations sont utilisées pour répondre à votre demande et préparer une éventuelle prestation, sur la base des démarches précontractuelles que vous sollicitez. Elles ne sont pas publiées ni utilisées pour un envoi promotionnel automatique.
             </p>
             <p className="leading-relaxed mt-4">
-              Pour exercer ces droits ou pour toute question relative au traitement de vos données, vous pouvez nous contacter à l'adresse : connexion@glenn.bzh
+              Les informations passent par les prestataires techniques nécessaires à l'hébergement et à l'envoi des messages (Netlify, Lovable Cloud et, pour le questionnaire externe, Tally). Elles sont conservées pendant le traitement de votre demande et, en cas de prestation, pendant les durées légalement applicables. Vous disposez, selon les conditions prévues par le RGPD, de droits d'accès, de rectification, de suppression, d'opposition, de limitation et de portabilité.
+            </p>
+            <p className="leading-relaxed mt-4">
+              Pour exercer ces droits ou pour toute question relative au traitement de vos données, vous pouvez nous contacter à l'adresse : connexion@glenn.bzh. Vous pouvez également adresser une réclamation à la CNIL (cnil.fr).
             </p>
           </section>
 
@@ -73,7 +83,7 @@ const MentionsLegales = () => {
               Cookies
             </h2>
             <p className="leading-relaxed">
-              Ce site peut utiliser des cookies à des fins de mesure d'audience et d'amélioration de l'expérience utilisateur. En naviguant sur ce site, vous acceptez l'utilisation de ces cookies.
+              Les lecteurs YouTube ne sont chargés qu'après votre clic sur une vidéo, avec le domaine youtube-nocookie.com. Les miniatures sont fournies par YouTube et les polices par Google Fonts : ces services reçoivent les informations techniques nécessaires à leur chargement. Aucune acceptation des cookies n'est déduite de votre simple navigation. Les sites externes ouverts depuis ce site appliquent leurs propres politiques.
             </p>
           </section>
 

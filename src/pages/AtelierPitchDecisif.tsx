@@ -13,6 +13,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { offerTerms } from "@/lib/offer-terms";
+import { pitchContactSchema, isEmailQueued } from "@/lib/contact-validation";
+import { YouTubeThumbnail } from "@/components/YouTubeThumbnail";
+import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import atelierPhoto from "@/assets/atelier-pitch-decisif-rennes.jpg";
 import glennPitch from "@/assets/glenn-pitch-neuromarketing.jpg";
@@ -106,28 +110,25 @@ const AtelierPitchDecisif = () => {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (honeypot) return; // bot filter
-    if (!email.includes("@") || pitch.trim().length < 10) {
+    if (honeypot || status === "sending") return;
+    const validated = pitchContactSchema.safeParse({ email, pitch });
+    if (!validated.success) {
       setStatus("error");
       return;
     }
     setStatus("sending");
     try {
-      const { error } = await supabase.functions.invoke("send-transactional-email", {
+      const { data, error } = await supabase.functions.invoke("send-transactional-email", {
         body: {
+          honeypot,
           templateName: "pitch-diagnostic",
           idempotencyKey: `pitch-${email}-${Date.now()}`,
-          templateData: {
-            email: email.trim(),
-            pitch: pitch.trim(),
-            sentAt: new Date().toLocaleString("fr-FR"),
-          },
+          templateData: validated.data,
         },
       });
-      if (error) throw error;
+      if (error || !isEmailQueued(data)) throw new Error("Contact request not queued");
       setStatus("success");
-    } catch (err) {
-      console.error("Pitch send failed", err);
+    } catch {
       setStatus("error");
     }
   };
@@ -194,13 +195,7 @@ const AtelierPitchDecisif = () => {
           <div className="container mx-auto px-6">
             <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 items-center">
               <div className="mx-auto w-full max-w-[320px] aspect-[9/16] rounded-2xl overflow-hidden bg-muted shadow-xl">
-                <iframe
-                  src="https://www.youtube.com/embed/ARuDhkav6H4?loop=1&playlist=ARuDhkav6H4"
-                  title="Atelier Pitch Décisif"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  className="w-full h-full"
-                />
+                <YouTubeThumbnail id="ARuDhkav6H4" title="Atelier Pitch Décisif" vertical />
               </div>
               <div>
                 <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
@@ -357,7 +352,7 @@ const AtelierPitchDecisif = () => {
                 <div className="text-sm font-semibold text-accent uppercase tracking-wider mb-2">Format court</div>
                 <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-2">La demi-journée</h3>
                 <div className="font-display text-4xl font-bold text-foreground mb-6">
-                  350 €<span className="text-base font-normal text-muted-foreground"> / personne</span>
+                  {offerTerms.pitch.halfDay} €<span className="text-base font-normal text-muted-foreground"> / personne</span>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
                   Diagnostic complet de votre pitch sur les 10 piliers, reconstruction du message, premiers exercices
@@ -372,7 +367,7 @@ const AtelierPitchDecisif = () => {
                 <div className="text-sm font-semibold text-accent uppercase tracking-wider mb-2">Format intensif</div>
                 <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-2">La journée complète</h3>
                 <div className="font-display text-4xl font-bold text-foreground mb-6">
-                  450 €<span className="text-base font-normal text-muted-foreground"> / personne</span>
+                  {offerTerms.pitch.fullDay} €<span className="text-base font-normal text-muted-foreground"> / personne</span>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
                   Tout ce qui précède, plus : entraînement intensif face caméra, mises en situation réelles, feedback
@@ -429,6 +424,7 @@ const AtelierPitchDecisif = () => {
                       <label>
                         Ne pas remplir
                         <input
+                          name="website"
                           type="text"
                           tabIndex={-1}
                           autoComplete="off"
@@ -462,6 +458,7 @@ const AtelierPitchDecisif = () => {
                         required
                         value={pitch}
                         onChange={(e) => setPitch(e.target.value)}
+                        minLength={10}
                         placeholder="Collez votre pitch tel qu'il existe aujourd'hui : texte finalisé, brouillon ou notes en vrac."
                         rows={8}
                         maxLength={5000}
@@ -486,6 +483,7 @@ const AtelierPitchDecisif = () => {
                         <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                       )}
                     </Button>
+                    <p className="text-xs text-muted-foreground">Vos informations servent à traiter votre demande. <Link to="/mentions-legales" className="underline">Données personnelles</Link>.</p>
                   </form>
                 )}
               </div>
@@ -518,23 +516,6 @@ const AtelierPitchDecisif = () => {
                   </AccordionItem>
                 ))}
               </Accordion>
-            </div>
-          </div>
-        </section>
-
-        {/* Emplacement témoignages */}
-        <section className="py-20 bg-card/40">
-          <div className="container mx-auto px-6">
-            <div className="max-w-3xl mx-auto text-center">
-              <span className="text-accent font-semibold text-sm uppercase tracking-[0.2em] mb-6 block">
-                Ils en parlent
-              </span>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
-                Témoignages à venir
-              </h2>
-              <p className="text-muted-foreground italic">
-                Cette section accueillera très bientôt les retours de participants et les vidéos de l'atelier.
-              </p>
             </div>
           </div>
         </section>

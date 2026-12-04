@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export const YouTubeThumbnail = ({ id, title }: { id: string; title: string }) => {
+export const YouTubeThumbnail = ({ id, title, vertical = false }: { id: string; title: string; vertical?: boolean }) => {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-md bg-background">
+    <div className={`relative ${vertical ? "aspect-[9/16]" : "aspect-video"} w-full overflow-hidden rounded-md bg-background`}>
       {playing ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`}

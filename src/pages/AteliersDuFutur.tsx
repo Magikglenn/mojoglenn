@@ -25,6 +25,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
+import { atelierContactSchema, isEmailQueued } from "@/lib/contact-validation";
 import { supabase } from "@/integrations/supabase/client";
 import heroPhoto from "@/assets/ateliers-hero-payer-publier.png";
 import glennTotal from "@/assets/ateliers-glenn-total.jpg";
@@ -184,6 +185,7 @@ const AteliersDuFutur = () => {
     format: "",
     message: "",
   });
+  const [honeypot, setHoneypot] = useState("");
   const [isSending, setIsSending] = useState(false);
 
   const handleChange = (field: keyof typeof formData, value: string) => {
@@ -193,68 +195,33 @@ const AteliersDuFutur = () => {
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const nom = formData.nom.trim();
-    const entreprise = formData.entreprise.trim();
-    const email = formData.email.trim();
-    const message = formData.message.trim();
-
-    if (!nom || !entreprise || !email || !formData.format || !message) {
-      toast({
-        title: "Formulaire incomplet",
-        description: "Merci de renseigner les champs obligatoires avant d'envoyer votre demande.",
-      });
+    if (isSending || honeypot) return;
+    const validated = atelierContactSchema.safeParse(formData);
+    if (!validated.success) {
+      toast({ title: "Formulaire invalide", description: "Vérifiez les champs obligatoires, votre email et la longueur de votre message." });
       return;
     }
-
-    const emailIsValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if (!emailIsValid) {
-      toast({
-        title: "Email invalide",
-        description: "Merci d'indiquer une adresse email valide.",
-      });
-      return;
-    }
-
-    if (
-      nom.length > 100 ||
-      entreprise.length > 100 ||
-      email.length > 255 ||
-      formData.telephone.length > 40 ||
-      message.length > 1200
-    ) {
-      toast({
-        title: "Informations trop longues",
-        description: "Raccourcissez un ou plusieurs champs pour pouvoir envoyer la demande.",
-      });
-      return;
-    }
+    const { email } = validated.data;
 
     setIsSending(true);
     try {
-      const { error } = await supabase.functions.invoke("send-transactional-email", {
+      const { data, error } = await supabase.functions.invoke("send-transactional-email", {
         body: {
+          honeypot,
           templateName: "ateliers-contact",
           idempotencyKey: `ateliers-${email}-${Date.now()}`,
-          templateData: {
-            nom,
-            entreprise,
-            email,
-            telephone: formData.telephone.trim(),
-            format: formData.format,
-            message,
-          },
+          templateData: validated.data,
         },
       });
 
-      if (error) throw error;
+      if (error || !isEmailQueued(data)) throw new Error("Contact request not queued");
 
       toast({
         title: "Message envoyé",
         description: "Votre message a bien été envoyé, nous vous répondrons dans un futur très proche.",
       });
       setFormData({ nom: "", entreprise: "", email: "", telephone: "", format: "", message: "" });
-    } catch (err) {
-      console.error("Email send failed", err);
+    } catch {
       toast({
         title: "Envoi impossible",
         description: "Une erreur est survenue. Merci de réessayer dans quelques instants.",
@@ -650,6 +617,9 @@ const AteliersDuFutur = () => {
                 onSubmit={handleSubmit}
                 className="bg-background border border-border/60 rounded-lg p-6 md:p-8 shadow-card space-y-6"
               >
+                <div className="hidden" aria-hidden="true">
+                  <label>Ne pas remplir<input name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(event) => setHoneypot(event.target.value)} /></label>
+                </div>
                 <div className="grid md:grid-cols-2 gap-5">
                   <div className="space-y-2">
                     <Label htmlFor="nom">Nom *</Label>
@@ -732,7 +702,7 @@ const AteliersDuFutur = () => {
                   <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Votre message nous parviendra directement. Nous vous répondons sous quelques jours.
+                  Vos informations servent à traiter votre demande. <Link to="/mentions-legales" className="underline">Données personnelles</Link>.
                 </p>
               </form>
             </div>

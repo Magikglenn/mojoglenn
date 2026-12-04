@@ -1,2 +1,3 @@
-/projet/*   /404.html   404
-/*          /index.html 200
+/prospective /ateliers-du-futur 301
+/prospective/ /ateliers-du-futur 301
+/* /404.html 404

@@ -18,6 +18,8 @@ import CreationIdentiteVisuelle from "./pages/CreationIdentiteVisuelle";
 import PiloterStrategieCommunication from "./pages/PiloterStrategieCommunication";
 import NotFound from "./pages/NotFound";
 
+import { RouteScroll } from "@/components/RouteScroll";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -26,6 +28,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <RouteScroll />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/mentions-legales" element={<MentionsLegales />} />

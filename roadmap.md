@@ -1,6 +1,12 @@
-# Page identité visuelle
+# Corrections du site
 
-- [x] Créer la page portfolio et ses six vidéos à chargement au clic.
-- [x] Réutiliser les vidéos dans l’offre de l’accueil.
-- [x] Ajouter la route, les métadonnées et le sitemap.
-- [x] Vérifier la navigation et l’affichage sur ordinateur et mobile.
+- [x] Réparer les menus, le défilement entre pages et les débordements mobiles.
+- [x] Harmoniser conférences, accompagnement et prix par personne.
+- [x] Valider les formulaires côté navigateur et serveur et vérifier les réponses d’envoi.
+- [x] Corriger les métadonnées, FAQ, sitemap et vraies réponses 404 sur Netlify.
+- [x] Charger toutes les vidéos après un clic et actualiser les mentions légales.
+- [x] Vérifier les pages, liens, menus et formulaires ; enregistrer les corrections.
+- [x] Validation et piège anti-robot uniquement ; aucune limitation personnalisée (choix utilisateur).
+- [x] Ajouter le SIRET fourni aux mentions légales.
+- [ ] Compléter le statut et l’adresse professionnelle : informations non fournies par l’utilisateur.
+- [ ] Mettre l’adresse publique Lovable à jour : nécessite une republication autorisée par l’utilisateur.

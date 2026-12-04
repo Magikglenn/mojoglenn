@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import glennHero from "@/assets/glenn-hero.jpg";
+import { YouTubeThumbnail } from "@/components/YouTubeThumbnail";
 import mojoVoodoo from "@/assets/mojo-voodoo.svg";
 
 export const HeroSection = () => {
@@ -65,14 +65,8 @@ export const HeroSection = () => {
           {/* Image */}
           <div className="animate-fade-in-delay-2 order-first lg:order-last">
           <div className="relative">
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-elevated">
-                <iframe
-                  src="https://www.youtube.com/embed/OAHxJ5tNWDE"
-                  title="Présentation MOJO"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="w-full h-full"
-                />
+              <div className="aspect-video rounded-lg overflow-hidden shadow-elevated">
+                <YouTubeThumbnail id="OAHxJ5tNWDE" title="Présentation MOJO" />
               </div>
               {/* Decorative elements */}
               <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-accent/20 rounded-full -z-10 blur-xl" />

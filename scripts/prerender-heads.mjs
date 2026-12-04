@@ -12,6 +12,8 @@ const DEFAULT_IMAGE =
 
 // Table de vérité : une entrée par route réelle du site.
 const PAGES = [
+  { path: "/mentions-legales", title: "Mentions légales et données personnelles | Glenn Le Bourhis", description: "Mentions légales, hébergement et traitement des données personnelles du site de Glenn Le Bourhis, MOJO." },
+  { path: "/unsubscribe", title: "Désabonnement | Glenn Le Bourhis", description: "Gérer votre désabonnement aux emails.", noindex: true },
   {
     path: "/",
     title: "Glenn Le Bourhis — Expert Neuromarketing, Branding & Storytelling en Bretagne",
@@ -26,9 +28,9 @@ const PAGES = [
   },
   {
     path: "/conferences",
-    title: "Conférences Storytelling & Neuromarketing | Glenn Le Bourhis",
+    title: "Conférence SIMPLE!, Storytelling & Neuromarketing | Glenn Le Bourhis",
     description:
-      "Glenn Le Bourhis, auteur de Bullshit Marketing, donne deux conférences d'1 heure pour démonter les idées reçues du marketing : Storytelling et Neuromarketing.",
+      "Conférence SIMPLE! et conférences Storytelling et Neuromarketing avec Glenn Le Bourhis à Rennes. Une heure, 990 € HT. Demandez un devis pour votre événement.",
   },
   {
     path: "/neuromarketing-rennes",
@@ -97,12 +99,13 @@ function esc(s) {
 }
 
 // Construit le bloc <head> SEO/OG pour une page.
-function headBlock({ path, title, description, image }) {
+function headBlock({ path, title, description, image, noindex }) {
   const url = path === "/" ? `${SITE}/` : `${SITE}${path}`;
   const t = esc(title);
   const d = esc(description);
   const img = esc(image || DEFAULT_IMAGE);
   return `    <title>${t}</title>
+    ${noindex ? '<meta name="robots" content="noindex" />' : ""}
     <meta name="description" content="${d}" />
     <link rel="canonical" href="${url}" />
     <meta property="og:type" content="website" />
@@ -118,7 +121,7 @@ function headBlock({ path, title, description, image }) {
     <meta name="twitter:image" content="${img}" />`;
 }
 
-const distDir = "dist";
+const distDir = process.env.PRERENDER_DIST_DIR || "dist";
 const shellPath = join(distDir, "index.html");
 if (!existsSync(shellPath)) {
   console.error("✗ dist/index.html introuvable. Lance 'vite build' d'abord.");
@@ -140,6 +143,9 @@ function stripHeadTags(html) {
 let count = 0;
 for (const page of PAGES) {
   let html = stripHeadTags(shell);
+  if (page.path !== "/") {
+    html = html.replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/gi, "");
+  }
   const block = headBlock(page);
   // Injecte le bloc juste après <head ...>
   html = html.replace(/(<head[^>]*>)/i, `$1\n${block}`);
@@ -156,3 +162,18 @@ for (const page of PAGES) {
 }
 
 console.log(`\n${count} pages pré-rendues (head statique injecté).`);
+// Keep the React shell for direct unknown URLs, with an actual HTTP 404 on Netlify.
+const notFound = stripHeadTags(shell)
+  .replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/gi, "")
+  .replace(/(<head[^>]*>)/i, '$1\n<title>Page introuvable | Glenn Le Bourhis</title>\n<meta name="robots" content="noindex" />');
+writeFileSync(join(distDir, "404.html"), notFound, "utf8");
+const redirects = [
+  "/prospective /ateliers-du-futur 301",
+  "/prospective/ /ateliers-du-futur 301",
+  ...PAGES.filter(page => page.path !== "/").flatMap(page => [
+    `${page.path} ${page.path}/index.html 200`,
+    `${page.path}/ ${page.path}/index.html 200`,
+  ]),
+  "/* /404.html 404",
+];
+writeFileSync(join(distDir, "_redirects"), redirects.join("\n") + "\n", "utf8");

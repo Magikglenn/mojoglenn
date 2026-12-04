@@ -194,12 +194,12 @@ const AtelierPositionnement = () => {
                   <p className="text-sm text-muted-foreground mt-4">590 € HT · en présentiel à Rennes</p>
                 </div>
 
-                <div className="relative max-w-lg mx-auto lg:ml-auto w-full">
-                  <div className="absolute -inset-4 rounded-[2rem] bg-primary/20 rotate-3" aria-hidden="true" />
+                <div className="relative max-w-lg mx-auto lg:ml-auto w-full overflow-hidden rounded-lg">
+                  <div className="absolute inset-0 rounded-lg bg-primary/20 rotate-3" aria-hidden="true" />
                   <img
                     src={glennPositionnement}
                     alt="Glenn Le Bourhis animant un atelier de positionnement à Rennes"
-                    className="relative w-full aspect-[4/5] object-cover object-top rounded-[2rem] border border-border/50 shadow-2xl"
+                    className="relative w-full aspect-[4/5] object-cover object-top rounded-lg border border-border/50 shadow-2xl"
                   />
                 </div>
               </div>

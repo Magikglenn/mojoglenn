@@ -92,6 +92,15 @@ export const Footer = () => {
                             <Link to="/offres/ateliers" className="block text-muted-foreground hover:text-accent transition-colors">
                 Ateliers &amp; formations
               </Link>
+              <Link to="/offres/ateliers/positionnement" className="block text-muted-foreground hover:text-accent transition-colors">
+                Atelier Positionnement
+              </Link>
+              <Link to="/offres/creation-identite-visuelle" className="block text-muted-foreground hover:text-accent transition-colors">
+                Identité visuelle
+              </Link>
+              <Link to="/piloter-strategie-communication-entreprise" className="block text-muted-foreground hover:text-accent transition-colors">
+                Piloter sa communication
+              </Link>
               <Link to="/offres/ateliers/pitch-decisif" className="block text-muted-foreground hover:text-accent transition-colors">
                 Pitch Décisif
               </Link>

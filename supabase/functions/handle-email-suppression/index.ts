@@ -1,5 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { WebhookError, verifyWebhookRequest } from 'npm:@lovable.dev/webhooks-js'
+import { z } from 'npm:zod@3.25.76'
 
 // Suppression event payload sent by the Go API when Mailgun reports
 // a bounce, complaint, or unsubscribe.
@@ -13,15 +14,15 @@ interface SuppressionPayload {
 }
 
 function parseSuppressionPayload(body: string): SuppressionPayload {
-  const parsed = JSON.parse(body)
-  if (!parsed.data) {
-    throw new Error('Missing data field in payload')
-  }
-  const data = parsed.data as SuppressionPayload
-  if (!data.email || !data.reason) {
-    throw new Error('Missing required fields: email, reason')
-  }
-  return data
+  const schema = z.object({ data: z.object({
+    email: z.string().trim().email().max(255),
+    reason: z.enum(['bounce', 'complaint', 'unsubscribe']),
+    message_id: z.string().max(200).optional(),
+    metadata: z.record(z.unknown()).optional(),
+    is_retry: z.boolean(),
+    retry_count: z.number().int().min(0),
+  }) })
+  return schema.parse(JSON.parse(body)).data
 }
 
 function jsonResponse(data: Record<string, unknown>, status = 200): Response {

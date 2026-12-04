@@ -5,6 +5,9 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
+import { z } from "zod";
+
+const tokenSchema = z.string().regex(/^[a-f0-9]{64}$/);
 
 type State = "loading" | "valid" | "already" | "invalid" | "success" | "error";
 
@@ -17,7 +20,7 @@ const Unsubscribe = () => {
   const [state, setState] = useState<State>("loading");
 
   useEffect(() => {
-    if (!token) {
+    if (!token || !tokenSchema.safeParse(token).success) {
       setState("invalid");
       return;
     }
@@ -38,7 +41,7 @@ const Unsubscribe = () => {
   }, [token]);
 
   const confirm = async () => {
-    if (!token) return;
+    if (!token || !tokenSchema.safeParse(token).success) return;
     setState("loading");
     const { data, error } = await supabase.functions.invoke("handle-email-unsubscribe", {
       body: { token },

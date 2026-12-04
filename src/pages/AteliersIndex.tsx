@@ -6,8 +6,21 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import atelierFuturHero from "@/assets/ateliers-hero-payer-publier.png";
 import atelierPitchHero from "@/assets/atelier-pitch-decisif-rennes.jpg";
+import glennPositionnementAsset from "@/assets/glenn-atelier-positionnement.jpg.asset.json";
+
+const glennPositionnement = new URL(
+  glennPositionnementAsset.url,
+  "https://mojoglenn.lovable.app",
+).href;
 
 const ateliers = [
+  {
+    title: "Atelier Positionnement",
+    description:
+      "En une demi-journée, définissez votre promesse, vos cibles, vos messages forts et votre slogan. Rapport de 20 pages inclus.",
+    href: "/offres/ateliers/positionnement",
+    image: glennPositionnement,
+  },
   {
     title: "Les Ateliers du Futur",
     description:
@@ -28,10 +41,10 @@ const AteliersIndex = () => {
   return (
     <>
       <Helmet>
-        <title>Ateliers Glenn Le Bourhis — Prospective & Pitch à Rennes</title>
+        <title>Ateliers Glenn Le Bourhis — Positionnement, Pitch & Prospective</title>
         <meta
           name="description"
-          content="Découvrez les ateliers animés par Glenn Le Bourhis : Ateliers du Futur (prospective, team building) et Atelier Pitch Décisif (neuromarketing + éloquence) à Rennes et en Bretagne."
+          content="Découvrez les ateliers animés par Glenn Le Bourhis : positionnement, Ateliers du Futur et Atelier Pitch Décisif à Rennes et en Bretagne."
         />
         <link rel="canonical" href="https://glenn.bzh/offres/ateliers" />
       </Helmet>
@@ -46,10 +59,10 @@ const AteliersIndex = () => {
                 Ateliers
               </span>
               <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground tracking-tight mb-6">
-                Deux ateliers pour <span className="highlight-box">passer à l'action</span>
+                Trois ateliers pour <span className="highlight-box">passer à l'action</span>
               </h1>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Prospective ou pitch : deux formats intensifs pensés pour transformer votre manière de penser, de raconter et de convaincre.
+                Positionnement, prospective ou pitch : trois formats intensifs pensés pour transformer votre manière de penser, de raconter et de convaincre.
               </p>
             </div>
 
@@ -64,7 +77,7 @@ const AteliersIndex = () => {
                     <img
                       src={a.image}
                       alt={a.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${a.href === "/offres/ateliers/positionnement" ? "object-top" : ""}`}
                     />
                   </div>
                   <div className="p-8">

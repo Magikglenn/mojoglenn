@@ -44,9 +44,19 @@ const PAGES = [
   },
   {
     path: "/offres/ateliers",
-    title: "Ateliers Glenn Le Bourhis — Prospective & Pitch à Rennes",
+    title: "Ateliers Glenn Le Bourhis — Positionnement, Pitch & Prospective",
     description:
-      "Découvrez les ateliers animés par Glenn Le Bourhis : Ateliers du Futur (prospective, team building) et Atelier Pitch Décisif (neuromarketing + éloquence) à Rennes et en Bretagne.",
+      "Découvrez les ateliers animés par Glenn Le Bourhis : positionnement, Ateliers du Futur et Atelier Pitch Décisif à Rennes et en Bretagne.",
+  },
+  {
+    path: "/offres/ateliers/positionnement",
+    title: "Atelier Positionnement à Rennes | Glenn Le Bourhis, neuromarketing",
+    description:
+      "En une demi-journée, définissez votre promesse, vos cibles, vos messages forts et votre slogan. Rapport de 20 pages inclus. 590 € HT, à Rennes.",
+    image: new URL(
+      JSON.parse(readFileSync("src/assets/glenn-atelier-positionnement.jpg.asset.json", "utf8")).url,
+      "https://mojoglenn.lovable.app",
+    ).href,
   },
   {
     path: "/offres/ateliers/pitch-decisif",

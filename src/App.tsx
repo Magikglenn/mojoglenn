@@ -14,6 +14,7 @@ import NeuromarketingRennes from "./pages/NeuromarketingRennes";
 import AteliersIndex from "./pages/AteliersIndex";
 import AtelierPitchDecisif from "./pages/AtelierPitchDecisif";
 import AtelierPositionnement from "./pages/AtelierPositionnement";
+import CreationIdentiteVisuelle from "./pages/CreationIdentiteVisuelle";
 import PiloterStrategieCommunication from "./pages/PiloterStrategieCommunication";
 import NotFound from "./pages/NotFound";
 
@@ -37,6 +38,7 @@ const App = () => (
           <Route path="/neuromarketing-rennes" element={<NeuromarketingRennes />} />
           <Route path="/offres/ateliers" element={<AteliersIndex />} />
           <Route path="/offres/ateliers/positionnement" element={<AtelierPositionnement />} />
+          <Route path="/offres/creation-identite-visuelle" element={<CreationIdentiteVisuelle />} />
           <Route path="/offres/ateliers/pitch-decisif" element={<AtelierPitchDecisif />} />
           <Route path="/piloter-strategie-communication-entreprise" element={<PiloterStrategieCommunication />} />
           <Route path="*" element={<NotFound />} />

@@ -59,6 +59,12 @@ const PAGES = [
     ).href,
   },
   {
+    path: "/offres/creation-identite-visuelle",
+    title: "Création d'identité visuelle à Rennes | Logo, supports | Glenn Le Bourhis",
+    description:
+      "Logos, publicités, plaquettes, PLV, enseignes : des identités pensées pour être comprises par le cerveau de vos clients. Réalisations en vidéo. Devis sous 48 h.",
+  },
+  {
     path: "/offres/ateliers/pitch-decisif",
     title: "Atelier Pitch Décisif à Rennes | Neuromarketing & Éloquence",
     description:

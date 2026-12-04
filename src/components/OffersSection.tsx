@@ -1,19 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { YouTubeThumbnail } from "@/components/YouTubeThumbnail";
+import { portfolioVideos } from "@/lib/portfolio-videos";
 
 const supports = ["Un mail", "Une newsletter", "Un flyer", "Une plaquette", "Une page de site", "Une présentation", "Un pitch", "Un post LinkedIn"];
 const decisions = ["Votre promesse", "Votre positionnement", "Vos cibles", "Vos messages forts", "Votre slogan", "Votre ton", "Vos sujets de posts"];
-
-// Réalisations vidéo (IDs YouTube).
-const videos: { title: string; id: string }[] = [
-  { title: "Relou", id: "LmfYzhXsZgc" },
-  { title: "Pioche", id: "hQiUX_mwb8I" },
-  { title: "Breizh Transat", id: "Fz4_nn4oKZc" },
-  { title: "Klaxon", id: "AFIrLvpKYPk" },
-  { title: "Global", id: "RCuP73o8548" },
-  { title: "Culturevap", id: "yYwhn5vVWhQ" },
-];
 
 const avantPitch =
   "Bonjour à tous, je m'appelle Pierrick Roinson, dirigeant de la société Carpe Diem, basée à Saint-Gilles, et je suis formateur dans l'assistance aux PMR dans les transports, le maritime, le secours et les ERP. Nous avons conçu et breveté auprès de l'INPI en 2025 MobiSafe, un dispositif de transfert manuel innovant, ergonomique et polyvalent, inspiré du lève-personne, en toile polyester enduite haute résistance, doté de 10 poignées préformées, d'une charge admissible de 140 kg pour un poids inférieur à 2 kg. Il permet d'optimiser les transferts lit-fauteuil, fauteuil-fauteuil et le relevage en espace contraint, tout en limitant les TMS des aidants, sans machine, sans batterie et sans compresseur. Le marché est exponentiel : 650 000 utilisateurs de fauteuil roulant manuel, un marché du grand âge de 30 milliards d'euros, et 90 % des maladies professionnelles liées aux TMS. Nos cibles sont les EHPAD, le secteur hospitalier, les SDIS, les ambulanciers, le transport aérien, les collectivités, les particuliers, les aidants, l'hôtellerie et le handisport. Nous cherchons des partenaires pour accélérer l'industrialisation, obtenir l'inscription LPPR et nous déployer au niveau national, européen et mondial. N'hésitez pas à me contacter. Merci.";
@@ -217,21 +209,11 @@ export const OffersSection = () => {
               <h4 className="font-display text-xl font-bold text-foreground mb-2">Création d'identité visuelle</h4>
               <p className="text-accent font-semibold mb-6">Des supports conçus pour être compris par le cerveau de vos clients.</p>
               <ul className="grid grid-cols-3 gap-2 mb-6">
-                {videos.map((v) => {
-                  const inner = (
-                    <>
-                      {v.id ? <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" /> : null}
-                      <span className="absolute inset-0 flex items-center justify-center bg-black/30"><Play className="w-6 h-6 text-white fill-white" aria-hidden /></span>
-                    </>
-                  );
-                  return (
-                    <li key={v.title} className="relative aspect-video rounded-md overflow-hidden bg-background">
-                      {v.id ? (
-                        <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer" aria-label={`Voir la vidéo ${v.title}`} className="absolute inset-0">{inner}</a>
-                      ) : <div title={v.title} className="absolute inset-0">{inner}</div>}
-                    </li>
-                  );
-                })}
+                {portfolioVideos.map((video) => (
+                  <li key={video.id} className="min-w-0">
+                    <YouTubeThumbnail {...video} />
+                  </li>
+                ))}
               </ul>
               <p className="text-sm text-muted-foreground leading-relaxed mb-6">Logo, publicité, encarts, communiqué de presse, plaquette, PLV, enseigne, habillage, visuels réseaux sociaux.</p>
               <div className="mt-auto">

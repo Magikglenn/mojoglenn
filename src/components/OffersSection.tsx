@@ -5,11 +5,14 @@ import { ArrowRight, Play } from "lucide-react";
 const supports = ["Un mail", "Une newsletter", "Un flyer", "Une plaquette", "Une page de site", "Une présentation", "Un pitch", "Un post LinkedIn"];
 const decisions = ["Votre promesse", "Votre positionnement", "Vos cibles", "Vos messages forts", "Votre slogan", "Votre ton", "Vos sujets de posts"];
 
-// Renseigner les IDs YouTube des trois réalisations.
+// Réalisations vidéo (IDs YouTube).
 const videos: { title: string; id: string }[] = [
-  { title: "Relou", id: "" },
-  { title: "Pioche", id: "" },
-  { title: "Breizh Transat", id: "" },
+  { title: "Relou", id: "LmfYzhXsZgc" },
+  { title: "Pioche", id: "hQiUX_mwb8I" },
+  { title: "Breizh Transat", id: "Fz4_nn4oKZc" },
+  { title: "Klaxon", id: "AFIrLvpKYPk" },
+  { title: "Global", id: "RCuP73o8548" },
+  { title: "Culturevap", id: "yYwhn5vVWhQ" },
 ];
 
 const avantPitch =

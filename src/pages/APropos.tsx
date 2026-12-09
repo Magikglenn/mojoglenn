@@ -5,6 +5,9 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import glennPortrait from "@/assets/glenn-portrait.webp";
 import glennIphone from "@/assets/glenn-iphone.webp";
+import livreHero from "@/assets/livre-hero-studio-bleu.webp.asset.json";
+
+const livreImg = new URL(livreHero.url, "https://mojoglenn.lovable.app").href;
 
 const APropos = () => {
   return (
@@ -110,6 +113,30 @@ const APropos = () => {
                 alt="Glenn Le Bourhis, directeur de communication externalisé, expert storytelling et sciences comportementales"
                 className="w-full h-full object-cover"
               />
+            </div>
+          </section>
+
+          <section className="grid md:grid-cols-[2fr_3fr] gap-10 lg:gap-16 items-center mb-24">
+            <img loading="lazy" decoding="async" width={1672} height={941}
+              src={livreImg}
+              alt="Exemplaires du livre Bullshit Marketing de Glenn Le Bourhis en studio bleu"
+              className="w-full h-auto rounded-2xl shadow-elevated"
+            />
+            <div className="space-y-5 text-muted-foreground leading-relaxed text-lg">
+              <span className="text-accent font-semibold text-sm uppercase tracking-[0.2em] block">Auteur</span>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground tracking-tight">
+                J'ai écrit <span className="highlight-box">Bullshit Marketing</span>
+              </h2>
+              <p className="text-foreground font-semibold">Pourquoi votre cerveau adore les mythos.</p>
+              <p>
+                Un livre sur la puissance des histoires : comment elles façonnent nos décisions, nos goûts et nos
+                choix, et comment le marketing crée des cultures entières. J'y démonte aussi plus de 50 idées reçues
+                que les professionnels de la communication colportent depuis des décennies.
+              </p>
+              <p className="text-base">Éditions Prochain Chapitre · Sortie en janvier 2027 · 22,90 € TTC</p>
+              <Button variant="hero" size="lg" asChild>
+                <Link to="/livre">Découvrir le livre</Link>
+              </Button>
             </div>
           </section>
 

@@ -8,6 +8,9 @@ import { YouTubeThumbnail } from "@/components/YouTubeThumbnail";
 import { Button } from "@/components/ui/button";
 import { portfolioVideos } from "@/lib/portfolio-videos";
 import mojoVoodoo from "@/assets/mojo-voodoo.svg";
+import logosGifAsset from "@/assets/logos-glenn-25-ans.gif.asset.json";
+
+const logosGif = new URL(logosGifAsset.url, "https://mojoglenn.lovable.app").href;
 
 const title = "Création d'identité visuelle à Rennes | Logo, supports | Glenn Le Bourhis";
 const description = "Logos, publicités, plaquettes, PLV, enseignes : des identités pensées pour être comprises par le cerveau de vos clients. Réalisations en vidéo. Devis sous 48 h.";
@@ -71,6 +74,7 @@ const CreationIdentiteVisuelle = () => (
 
       <section className="pt-16 md:pt-24">
         <div className="container mx-auto px-6">
+          <div className="grid items-center gap-10 md:grid-cols-2">
           <div className="max-w-3xl">
             <h2 className="mb-6 font-display text-3xl font-bold tracking-normal md:text-4xl">Comment ça marche</h2>
             <p className="text-lg leading-relaxed text-muted-foreground">
@@ -79,6 +83,11 @@ const CreationIdentiteVisuelle = () => (
             <Button variant="link" className="mt-5 h-auto whitespace-normal px-0 text-base" asChild>
               <Link to="/offres/ateliers/positionnement">Découvrir l'Atelier Positionnement <ArrowRight aria-hidden="true" /></Link>
             </Button>
+          </div>
+          <figure className="mx-auto w-full max-w-md">
+            <img src={logosGif} alt="Animation présentant des logos créés par Glenn Le Bourhis" width={1000} height={1000} loading="lazy" className="w-full rounded-lg" />
+            <figcaption className="mt-3 text-center text-sm text-muted-foreground">Quelques logos que j'ai créé en 25 ans</figcaption>
+          </figure>
           </div>
         </div>
       </section>

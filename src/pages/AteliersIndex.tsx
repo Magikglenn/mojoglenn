@@ -1,11 +1,10 @@
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import atelierFuturHero from "@/assets/ateliers-hero-payer-publier.png";
-import atelierPitchHero from "@/assets/atelier-pitch-decisif-rennes.jpg";
+import atelierFuturHero from "@/assets/ateliers-carte-politique.webp";
+import atelierPitchHero from "@/assets/atelier-pitch-decisif-rennes.webp";
 import glennPositionnementAsset from "@/assets/glenn-atelier-positionnement.jpg.asset.json";
 
 const glennPositionnement = new URL(
@@ -40,14 +39,6 @@ const ateliers = [
 const AteliersIndex = () => {
   return (
     <>
-      <Helmet>
-        <title>Ateliers Glenn Le Bourhis — Positionnement, Pitch & Prospective</title>
-        <meta
-          name="description"
-          content="Découvrez les ateliers animés par Glenn Le Bourhis : positionnement, Ateliers du Futur et Atelier Pitch Décisif à Rennes et en Bretagne."
-        />
-        <link rel="canonical" href="https://glenn.bzh/offres/ateliers" />
-      </Helmet>
 
       <div className="min-h-screen bg-background">
         <Navbar />
@@ -74,7 +65,7 @@ const AteliersIndex = () => {
                   className="group bg-card rounded-2xl overflow-hidden border border-border/50 hover:border-accent/50 transition-all"
                 >
                   <div className="aspect-[4/3] overflow-hidden bg-muted">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={a.image}
                       alt={a.title}
                       className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${a.href === "/offres/ateliers/positionnement" ? "object-top" : ""}`}

@@ -51,17 +51,8 @@ const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible
 const Livre = () => (
   <>
     <Helmet>
-      <title>Bullshit Marketing — Le livre de Glenn Le Bourhis</title>
-      <meta name="description" content="Pourquoi votre cerveau adore les mythos. Découvrez Bullshit Marketing de Glenn Le Bourhis, lisez un extrait et précommandez le livre." />
-      <link rel="canonical" href="https://glenn.bzh/livre" />
-      <meta property="og:type" content="book" />
-      <meta property="og:title" content="Bullshit Marketing — Le livre de Glenn Le Bourhis" />
-      <meta property="og:description" content="Pourquoi votre cerveau adore les mythos. Découvrez Bullshit Marketing de Glenn Le Bourhis, lisez un extrait et précommandez le livre." />
-      <meta property="og:url" content="https://glenn.bzh/livre" />
-      <meta property="og:image" content={OG_URL} />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:image" content={OG_URL} />
       <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+    
     </Helmet>
     <Navbar />
     <main className="overflow-hidden">
@@ -84,7 +75,7 @@ const Livre = () => (
               <Button asChild variant="outline" size="lg" className={focusRing}><a href={PDF_URL} target="_blank" rel="noopener noreferrer"><FileText className="w-4 h-4" /> Lire les 10 premières pages</a></Button>
             </div>
           </div>
-          <img src={assetUrl(heroImg)} alt="Pile de livres Bullshit Marketing et un exemplaire debout, couverture visible, sur fond de studio bleu" width={1672} height={941} className="w-full h-auto rounded-2xl shadow-2xl" fetchPriority="high" />
+          <img loading="lazy" decoding="async" src={assetUrl(heroImg)} alt="Pile de livres Bullshit Marketing et un exemplaire debout, couverture visible, sur fond de studio bleu" width={1672} height={941} className="w-full h-auto rounded-2xl shadow-2xl" fetchPriority="high" />
         </div>
       </section>
 
@@ -144,7 +135,7 @@ const Livre = () => (
             <DialogContent className="max-w-[95vw] w-auto p-2 sm:p-4 bg-background border-border [&>button:last-child]:hidden">
               <DialogTitle className="sr-only">Aperçu intérieur du livre</DialogTitle>
               <DialogDescription className="sr-only">Double page sur l’invention du petit-déjeuner américain.</DialogDescription>
-              <img src={assetUrl(ouvertImg)} alt="Double page intérieure de Bullshit Marketing consacrée à l’invention du petit-déjeuner américain" className="max-h-[85vh] w-auto h-auto mx-auto" />
+              <img loading="lazy" decoding="async" src={assetUrl(ouvertImg)} alt="Double page intérieure de Bullshit Marketing consacrée à l’invention du petit-déjeuner américain" className="max-h-[85vh] w-auto h-auto mx-auto" />
               <DialogClose asChild>
                 <Button variant="hero" size="sm" className={`absolute top-3 right-3 ${focusRing}`} aria-label="Fermer l’aperçu"><X className="w-4 h-4" /> Fermer</Button>
               </DialogClose>

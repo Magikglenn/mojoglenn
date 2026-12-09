@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { ArrowLeft, ArrowRight, Brain, Mail, Mic2, Phone, Sparkles, Users } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -13,8 +12,8 @@ import { toast } from "@/hooks/use-toast";
 import { offerTerms } from "@/lib/offer-terms";
 import { conferenceContactSchema, isEmailQueued } from "@/lib/contact-validation";
 import { supabase } from "@/integrations/supabase/client";
-import glennPortrait from "@/assets/glenn-portrait.jpg";
-import glennConference from "@/assets/glenn-conference-iscom.jpg";
+import glennPortrait from "@/assets/glenn-portrait.webp";
+import glennConference from "@/assets/conference-iscom.webp";
 import glennCartelAsset from "@/assets/conference-cartel.jpg.asset.json";
 
 const glennCartel = new URL(glennCartelAsset.url, "https://mojoglenn.lovable.app").href;
@@ -115,14 +114,6 @@ const Conferences = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Conférence SIMPLE!, Storytelling & Neuromarketing | Glenn Le Bourhis</title>
-        <meta
-          name="description"
-          content="Conférence SIMPLE! et conférences Storytelling et Neuromarketing avec Glenn Le Bourhis à Rennes. Une heure, 990 € HT. Demandez un devis pour votre événement."
-        />
-        <link rel="canonical" href="https://glenn.bzh/conferences" />
-      </Helmet>
 
       <div className="min-h-screen bg-background">
         <Navbar />
@@ -168,7 +159,7 @@ const Conferences = () => {
 
             <div className="relative">
               <div className="aspect-[4/5] overflow-hidden rounded-lg border border-border/60 shadow-elevated bg-card">
-                <img
+                <img loading="eager" fetchPriority="high" width={1279} height={1920}
                   src={glennPortrait}
                   alt="Glenn Le Bourhis, conférencier"
                   className="w-full h-full object-cover"
@@ -271,7 +262,7 @@ const Conferences = () => {
             <div className="grid md:grid-cols-2 gap-5 max-w-5xl">
               <figure className="bg-background border border-border/60 rounded-lg overflow-hidden shadow-card">
                 <div className="aspect-[16/9] overflow-hidden">
-                  <img
+                  <img loading="lazy" decoding="async" width={1600} height={1149}
                     src={glennConference}
                     alt="Glenn Le Bourhis en conférence au Forum ISCOM"
                     className="w-full h-full object-cover"
@@ -283,7 +274,7 @@ const Conferences = () => {
               </figure>
               <figure className="bg-background border border-border/60 rounded-lg overflow-hidden shadow-card">
                 <div className="aspect-[16/9] overflow-hidden">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={glennCartel}
                     alt="Glenn Le Bourhis en conférence devant un public au Cartel"
                     className="w-full h-full object-cover"

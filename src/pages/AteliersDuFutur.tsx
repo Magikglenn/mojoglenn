@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import {
   ArrowLeft,
   ArrowRight,
@@ -27,15 +26,15 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "@/hooks/use-toast";
 import { atelierContactSchema, isEmailQueued } from "@/lib/contact-validation";
 import { supabase } from "@/integrations/supabase/client";
-import heroPhoto from "@/assets/ateliers-hero-payer-publier.png";
-import glennTotal from "@/assets/ateliers-glenn-total.jpg";
-import hackathonPhoto from "@/assets/ateliers-hackathon-room.jpeg";
-import cartePolitique from "@/assets/ateliers-carte-politique.png";
-import carteSociete from "@/assets/ateliers-carte-societe.png";
-import carteScoreSocial from "@/assets/ateliers-carte-score-social.png";
-import collageCartes from "@/assets/ateliers-collage-cartes.png";
-import jeuCartes1 from "@/assets/ateliers-jeu-cartes-1.jpg";
-import jeuCartes2 from "@/assets/ateliers-jeu-cartes-2.jpg";
+import heroPhoto from "@/assets/ateliers-carte-politique.webp";
+import glennTotal from "@/assets/hackathon-4.webp";
+import hackathonPhoto from "@/assets/hackathon-1.webp";
+import cartePolitique from "@/assets/ateliers-carte-politique.webp";
+import carteSociete from "@/assets/ateliers-carte-societe.webp";
+import carteScoreSocial from "@/assets/ateliers-carte-score-social.webp";
+import collageCartes from "@/assets/ateliers-collage-cartes.webp";
+import jeuCartes1 from "@/assets/ateliers-jeu-cartes-1.webp";
+import jeuCartes2 from "@/assets/ateliers-jeu-cartes-2.webp";
 
 const categories = [
   {
@@ -233,14 +232,6 @@ const AteliersDuFutur = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Les Ateliers du Futur | Atelier de prospective en Bretagne</title>
-        <meta
-          name="description"
-          content="Les Ateliers du Futur : atelier de prospective pour entreprise, innovation et team building en Bretagne. Scénarios illustrés, intelligence collective et formats sur mesure."
-        />
-        <link rel="canonical" href="https://glenn.bzh/ateliers-du-futur" />
-      </Helmet>
 
       <div className="min-h-screen bg-background">
         <Navbar />
@@ -288,7 +279,7 @@ const AteliersDuFutur = () => {
 
             <div className="relative">
               <div className="aspect-[4/5] overflow-hidden rounded-lg border border-border/60 shadow-elevated bg-card">
-                <img
+                <img width={1024} height={1536}
                   src={heroPhoto}
                   alt="Carte illustrée des Ateliers du Futur — scénario Payer pour publier, catégorie Politique."
                   className="w-full h-full object-cover"

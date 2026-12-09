@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,11 +7,6 @@ import { Footer } from "@/components/Footer";
 const MentionsLegales = () => {
   return (
     <div className="min-h-screen bg-background">
-      <Helmet>
-        <title>Mentions légales et données personnelles | Glenn Le Bourhis</title>
-        <meta name="description" content="Mentions légales, hébergement et traitement des données personnelles du site de Glenn Le Bourhis, MOJO." />
-        <link rel="canonical" href="https://glenn.bzh/mentions-legales" />
-      </Helmet>
       <Navbar />
       <div className="container mx-auto px-6 pt-32 pb-16">
         <Button variant="ghost" asChild className="mb-8">

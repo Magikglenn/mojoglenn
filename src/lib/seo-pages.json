@@ -1,0 +1,75 @@
+{
+  "site": "https://glenn.bzh",
+  "defaultImage": "https://storage.googleapis.com/gpt-engineer-file-uploads/MuzUijCofoUz5fIbkjV12UcIzTX2/social-images/social-1765700016997-Glenn-le-bourhis_bureau.jpg",
+  "pages": [
+    {
+      "path": "/mentions-legales",
+      "title": "Mentions légales et données personnelles | Glenn Le Bourhis",
+      "description": "Mentions légales, hébergement et traitement des données personnelles du site de Glenn Le Bourhis, MOJO."
+    },
+    {
+      "path": "/unsubscribe",
+      "title": "Désabonnement | Glenn Le Bourhis",
+      "description": "Gérer votre désabonnement aux emails.",
+      "noindex": true
+    },
+    {
+      "path": "/",
+      "title": "Glenn Le Bourhis — Expert Neuromarketing, Branding & Storytelling en Bretagne",
+      "description": "Glenn Le Bourhis (Mojo) : consultant en neuromarketing, branding et storytelling à Rennes. Une communication plus efficace grâce aux sciences comportementales."
+    },
+    {
+      "path": "/a-propos",
+      "title": "À propos — Glenn Le Bourhis, expert branding & neuromarketing en Bretagne",
+      "description": "Glenn Le Bourhis, directeur de communication externalisé en Bretagne. Expert en branding, storytelling, neuromarketing et sciences comportementales pour les dirigeants et équipes marketing en France."
+    },
+    {
+      "path": "/conferences",
+      "title": "Conférence SIMPLE!, Storytelling & Neuromarketing | Glenn Le Bourhis",
+      "description": "Conférence SIMPLE! et conférences Storytelling et Neuromarketing avec Glenn Le Bourhis à Rennes. Une heure, 990 € HT. Demandez un devis pour votre événement."
+    },
+    {
+      "path": "/neuromarketing-rennes",
+      "title": "Glenn Le Bourhis expert Neuromarketing — Rennes, Bretagne & France",
+      "description": "Glenn Le Bourhis, expert en neuromarketing à Rennes. Conférences, ateliers, formations et consulting pour comprendre le cerveau de vos clients et améliorer votre communication."
+    },
+    {
+      "path": "/ateliers-du-futur",
+      "title": "Les Ateliers du Futur | Atelier de prospective en Bretagne",
+      "description": "Les Ateliers du Futur : atelier de prospective pour entreprise, innovation et team building en Bretagne. Scénarios illustrés, intelligence collective et formats sur mesure."
+    },
+    {
+      "path": "/offres/ateliers",
+      "title": "Ateliers Glenn Le Bourhis — Positionnement, Pitch & Prospective",
+      "description": "Découvrez les ateliers animés par Glenn Le Bourhis : positionnement, Ateliers du Futur et Atelier Pitch Décisif à Rennes et en Bretagne."
+    },
+    {
+      "path": "/offres/ateliers/positionnement",
+      "title": "Atelier Positionnement à Rennes | Glenn Le Bourhis, neuromarketing",
+      "description": "En une demi-journée, définissez votre promesse, vos cibles, vos messages forts et votre slogan. Rapport de 20 pages inclus. 590 € HT, à Rennes.",
+      "imageAsset": "src/assets/glenn-atelier-positionnement.jpg.asset.json"
+    },
+    {
+      "path": "/offres/creation-identite-visuelle",
+      "title": "Création d'identité visuelle à Rennes | Logo, supports | Glenn Le Bourhis",
+      "description": "Logos, publicités, plaquettes, PLV, enseignes : des identités pensées pour être comprises par le cerveau de vos clients. Réalisations en vidéo. Devis sous 48 h."
+    },
+    {
+      "path": "/offres/ateliers/pitch-decisif",
+      "title": "Atelier Pitch Décisif à Rennes | Neuromarketing & Éloquence",
+      "description": "Transformez votre pitch en machine de guerre. Atelier duo neuromarketing + éloquence à Rennes. Diagnostic gratuit de votre pitch avec note sur 100."
+    },
+    {
+      "path": "/piloter-strategie-communication-entreprise",
+      "title": "Les 6 modèles pour piloter sa communication en 2026 | MOJO",
+      "description": "Interne, freelance, agence, dircom externalisé, consultant : comparatif honnête des 6 modèles pour piloter sa stratégie de communication, avec budgets sourcés (Malt, La Fabrique du Net)."
+    },
+    {
+      "path": "/livre",
+      "title": "Bullshit Marketing — Le livre de Glenn Le Bourhis",
+      "description": "Pourquoi votre cerveau adore les mythos. Découvrez Bullshit Marketing de Glenn Le Bourhis, lisez un extrait et précommandez le livre.",
+      "imageAsset": "src/assets/og.jpg.asset.json",
+      "ogType": "book"
+    }
+  ]
+}

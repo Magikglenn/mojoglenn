@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -54,10 +53,6 @@ const Unsubscribe = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Désabonnement | Glenn Le Bourhis</title>
-        <meta name="robots" content="noindex" />
-      </Helmet>
       <div className="min-h-screen bg-background flex flex-col">
         <Navbar />
         <main className="flex-1 container mx-auto px-6 py-32 max-w-xl">

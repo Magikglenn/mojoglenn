@@ -46,7 +46,7 @@ export const TrustSection = () => {
               key={client.name}
               className="flex items-center justify-center grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-500"
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={client.logo}
                 alt={`Logo ${client.name}`}
                 className={`${client.large ? 'h-16 md:h-20' : 'h-10 md:h-14'} w-auto object-contain`}

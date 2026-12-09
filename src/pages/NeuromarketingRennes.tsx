@@ -5,8 +5,8 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import glennPortrait from "@/assets/glenn-portrait.jpg";
-import confNeuro from "@/assets/conf-neuromarketing-rennes.png";
+import glennPortrait from "@/assets/glenn-portrait.webp";
+import confNeuro from "@/assets/conf-neuromarketing-rennes.webp";
 
 const faqs = [
   {
@@ -84,13 +84,8 @@ const NeuromarketingRennes = () => {
   return (
     <>
       <Helmet>
-        <title>Glenn Le Bourhis expert Neuromarketing — Rennes, Bretagne &amp; France</title>
-        <meta
-          name="description"
-          content="Glenn Le Bourhis, expert en neuromarketing à Rennes. Conférences, ateliers, formations et consulting pour comprendre le cerveau de vos clients et améliorer votre communication."
-        />
-        <link rel="canonical" href="https://glenn.bzh/neuromarketing-rennes" />
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+      
       </Helmet>
 
       <div className="min-h-screen bg-background">
@@ -144,7 +139,7 @@ const NeuromarketingRennes = () => {
 
             <div className="relative">
               <div className="aspect-[4/5] overflow-hidden rounded-lg border border-border/60 shadow-elevated bg-card">
-                <img
+                <img loading="eager" fetchPriority="high" width={1600} height={1545}
                   src={confNeuro}
                   alt="Glenn Le Bourhis en conférence neuromarketing à Rennes"
                   className="w-full h-full object-cover"

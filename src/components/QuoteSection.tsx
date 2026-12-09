@@ -1,4 +1,4 @@
-import glennPortraitPolo from "@/assets/glenn-portrait-polo.jpg";
+import glennPortraitPolo from "@/assets/glenn-portrait-polo.webp";
 
 interface QuoteSectionProps {
   quote: string;
@@ -21,7 +21,7 @@ export const QuoteSection = ({
           {showImage && (
             <div className="w-full lg:w-1/3 flex-shrink-0">
               <div className="aspect-square max-w-sm mx-auto rounded-2xl overflow-hidden shadow-elevated">
-                <img 
+                <img loading="lazy" decoding="async" width={1586} height={1920} 
                   src={glennPortraitPolo} 
                   alt="Glenn Le Bourhis" 
                   className="w-full h-full object-cover"

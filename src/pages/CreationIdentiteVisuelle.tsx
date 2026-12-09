@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
@@ -12,24 +11,10 @@ import logosGifAsset from "@/assets/logos-glenn-25-ans.gif.asset.json";
 
 const logosGif = new URL(logosGifAsset.url, "https://mojoglenn.lovable.app").href;
 
-const title = "Création d'identité visuelle à Rennes | Logo, supports | Glenn Le Bourhis";
-const description = "Logos, publicités, plaquettes, PLV, enseignes : des identités pensées pour être comprises par le cerveau de vos clients. Réalisations en vidéo. Devis sous 48 h.";
 const supports = ["Logo", "Publicité", "Encarts", "Communiqué de presse", "Plaquette", "PLV", "Enseigne", "Habillage", "Visuels réseaux sociaux"];
 
 const CreationIdentiteVisuelle = () => (
   <div className="min-h-screen bg-background text-foreground">
-    <Helmet>
-      <title>{title}</title>
-      <meta name="description" content={description} />
-      <link rel="canonical" href="https://glenn.bzh/offres/creation-identite-visuelle" />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content="https://glenn.bzh/offres/creation-identite-visuelle" />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-    </Helmet>
     <Navbar />
     <main>
       <header className="pt-36 pb-12 md:pt-44 md:pb-16">

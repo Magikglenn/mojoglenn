@@ -4,9 +4,9 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import glennPitch from "@/assets/glenn-pitch-strategie.jpg";
-import atelierAbea from "@/assets/atelier-branding-abea.jpg";
-import glennAtelier from "@/assets/glenn-atelier-equipe.jpg";
+import glennPitch from "@/assets/glenn-pitch-strategie.webp";
+import atelierAbea from "@/assets/atelier-branding-abea.webp";
+import glennAtelier from "@/assets/glenn-atelier-equipe.webp";
 
 const rows = [
   {
@@ -204,15 +204,10 @@ const PiloterStrategieCommunication = () => {
   return (
     <>
       <Helmet>
-        <title>Les 6 modèles pour piloter sa communication en 2026 | MOJO</title>
-        <meta
-          name="description"
-          content="Interne, freelance, agence, dircom externalisé, consultant : comparatif honnête des 6 modèles pour piloter sa stratégie de communication, avec budgets sourcés (Malt, La Fabrique du Net)."
-        />
-        <link rel="canonical" href="https://glenn.bzh/piloter-strategie-communication-entreprise" />
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(itemListSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+      
       </Helmet>
 
       <div className="min-h-screen bg-background">
@@ -253,20 +248,20 @@ const PiloterStrategieCommunication = () => {
             {/* HERO IMAGES */}
             <section className="mb-14" aria-label="Photos d'interventions">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <img
+                <img width={1600} height={899}
                   src={glennPitch}
                   alt="Glenn Le Bourhis animant une session de travail sur le pitch et le neuromarketing"
                   loading="eager"
                   className="w-full h-full min-h-[280px] md:min-h-[420px] object-cover rounded-xl"
                 />
                 <div className="grid grid-cols-1 gap-4">
-                  <img
+                  <img width={1600} height={1256}
                     src={atelierAbea}
                     alt="Atelier de travail branding animé par Glenn Le Bourhis en entreprise"
                     loading="lazy"
                     className="w-full h-full min-h-[200px] object-cover rounded-xl"
                   />
-                  <img
+                  <img width={1600} height={1067}
                     src={glennAtelier}
                     alt="Glenn Le Bourhis en intervention auprès d'une équipe"
                     loading="lazy"
@@ -349,7 +344,7 @@ const PiloterStrategieCommunication = () => {
 
             {/* IMAGE DE CONCLUSION */}
             <section className="mt-16" aria-label="Illustration conclusion">
-              <img
+              <img width={1600} height={1256}
                 src={atelierAbea}
                 alt="Atelier de travail branding animé par Glenn Le Bourhis en entreprise"
                 loading="lazy"

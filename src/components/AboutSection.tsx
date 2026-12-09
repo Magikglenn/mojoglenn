@@ -1,5 +1,5 @@
-import glennPortrait from "@/assets/glenn-portrait.jpg";
-import glennIphone from "@/assets/glenn-iphone.jpg";
+import glennPortrait from "@/assets/glenn-portrait.webp";
+import glennIphone from "@/assets/glenn-iphone.webp";
 
 export const AboutSection = () => {
   return (
@@ -10,7 +10,7 @@ export const AboutSection = () => {
           <div className="order-2 lg:order-1">
             <div className="relative">
               <div className="aspect-[3/4] max-w-md mx-auto rounded-2xl overflow-hidden shadow-elevated">
-                <img 
+                <img loading="lazy" decoding="async" width={1279} height={1920} 
                   src={glennPortrait} 
                   alt="Glenn Le Bourhis, consultant en branding et neuromarketing en Bretagne" 
                   className="w-full h-full object-cover"
@@ -83,7 +83,7 @@ export const AboutSection = () => {
           {/* Image */}
           <div className="relative">
             <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-elevated">
-              <img 
+              <img loading="lazy" decoding="async" width={1216} height={1824} 
                 src={glennIphone} 
                 alt="Glenn Le Bourhis, directeur de communication externalisé, expert storytelling et sciences comportementales" 
                 className="w-full h-full object-cover"

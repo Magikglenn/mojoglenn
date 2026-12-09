@@ -18,10 +18,10 @@ import { pitchContactSchema, isEmailQueued } from "@/lib/contact-validation";
 import { YouTubeThumbnail } from "@/components/YouTubeThumbnail";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import atelierPhoto from "@/assets/atelier-pitch-decisif-rennes.jpg";
-import glennPitch from "@/assets/glenn-pitch-neuromarketing.jpg";
-import jeanProfil from "@/assets/jean-fresneau-profil.jpg";
-import glennJeanPitch2 from "@/assets/glenn-jean-pitch-2.jpg";
+import atelierPhoto from "@/assets/atelier-pitch-decisif-rennes.webp";
+import glennPitch from "@/assets/glenn-pitch-neuromarketing.webp";
+import jeanProfil from "@/assets/jean-fresneau-profil.webp";
+import glennJeanPitch2 from "@/assets/glenn-jean-pitch-2.webp";
 
 const piliers = [
   { n: 1, title: "Simplicité", text: "Une seule idée forte. Compréhension immédiate. Si on doit réfléchir pour comprendre, c'est déjà perdu." },
@@ -136,18 +136,9 @@ const AtelierPitchDecisif = () => {
   return (
     <>
       <Helmet>
-        <title>Atelier Pitch Décisif à Rennes | Neuromarketing & Éloquence</title>
-        <meta
-          name="description"
-          content="Transformez votre pitch en machine de guerre. Atelier duo neuromarketing + éloquence à Rennes. Diagnostic gratuit de votre pitch avec note sur 100."
-        />
-        <link rel="canonical" href="https://glenn.bzh/offres/ateliers/pitch-decisif" />
-        <meta property="og:title" content="Atelier Pitch Décisif à Rennes | Neuromarketing & Éloquence" />
-        <meta property="og:description" content="Atelier duo neuromarketing + éloquence à Rennes. Diagnostic gratuit de votre pitch avec note sur 100." />
-        <meta property="og:url" content="https://glenn.bzh/offres/ateliers/pitch-decisif" />
-        <meta property="og:type" content="website" />
         <script type="application/ld+json">{JSON.stringify(courseJsonLd)}</script>
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
+      
       </Helmet>
 
       <div className="min-h-screen bg-background">
@@ -175,12 +166,12 @@ const AtelierPitchDecisif = () => {
                 </Button>
               </div>
               <div className="relative w-full aspect-square md:aspect-[5/4]">
-                <img
+                <img loading="eager" fetchPriority="high" width={1600} height={899}
                   src={atelierPhoto}
                   alt="Atelier pitch décisif à Rennes — duo neuromarketing et éloquence"
                   className="absolute top-0 left-0 w-[75%] aspect-video object-cover rounded-2xl shadow-2xl rotate-[-3deg] z-10"
                 />
-                <img
+                <img loading="eager" fetchPriority="high" width={1600} height={878}
                   src={glennJeanPitch2}
                   alt="Glenn Le Bourhis et Jean Fresneau pendant l'atelier pitch"
                   className="absolute bottom-0 right-0 w-[70%] aspect-[4/3] object-cover rounded-2xl shadow-2xl rotate-[4deg] z-20 border-4 border-background"
@@ -237,7 +228,7 @@ const AtelierPitchDecisif = () => {
             <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-10">
               {/* Glenn */}
               <div className="bg-card rounded-2xl border border-border/50 overflow-hidden">
-                <img
+                <img loading="lazy" decoding="async" width={1600} height={899}
                   src={glennPitch}
                   alt="Glenn Le Bourhis, consultant neuromarketing"
                   className="w-full aspect-[4/3] object-cover"
@@ -263,7 +254,7 @@ const AtelierPitchDecisif = () => {
 
               {/* Jean */}
               <div className="bg-card rounded-2xl border border-border/50 overflow-hidden">
-                <img
+                <img loading="lazy" decoding="async" width={1600} height={1767}
                   src={jeanProfil}
                   alt="Jean Fresneau, spécialiste de l'éloquence"
                   className="w-full aspect-[4/3] object-cover object-top"

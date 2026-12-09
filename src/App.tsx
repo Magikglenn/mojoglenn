@@ -19,6 +19,7 @@ import PiloterStrategieCommunication from "./pages/PiloterStrategieCommunication
 import NotFound from "./pages/NotFound";
 
 import { RouteScroll } from "@/components/RouteScroll";
+import { Seo } from "@/components/Seo";
 
 const queryClient = new QueryClient();
 
@@ -29,6 +30,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <RouteScroll />
+        <Seo />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/mentions-legales" element={<MentionsLegales />} />

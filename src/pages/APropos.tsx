@@ -1,23 +1,14 @@
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import glennPortrait from "@/assets/glenn-portrait.jpg";
-import glennIphone from "@/assets/glenn-iphone.jpg";
+import glennPortrait from "@/assets/glenn-portrait.webp";
+import glennIphone from "@/assets/glenn-iphone.webp";
 
 const APropos = () => {
   return (
     <>
-      <Helmet>
-        <title>À propos — Glenn Le Bourhis, expert branding & neuromarketing en Bretagne</title>
-        <meta
-          name="description"
-          content="Glenn Le Bourhis, directeur de communication externalisé en Bretagne. Expert en branding, storytelling, neuromarketing et sciences comportementales pour les dirigeants et équipes marketing en France."
-        />
-        <link rel="canonical" href="https://glenn.bzh/a-propos" />
-      </Helmet>
       <div className="min-h-screen bg-background">
         <Navbar />
         <div className="container mx-auto px-6 pt-32 pb-16">
@@ -43,7 +34,7 @@ const APropos = () => {
           <section className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center mb-24">
             <div className="order-2 lg:order-1">
               <div className="aspect-[3/4] max-w-md mx-auto rounded-2xl overflow-hidden shadow-elevated">
-                <img
+                <img loading="eager" fetchPriority="high" width={1279} height={1920}
                   src={glennPortrait}
                   alt="Glenn Le Bourhis, consultant en branding et neuromarketing en Bretagne"
                   className="w-full h-full object-cover"
@@ -114,7 +105,7 @@ const APropos = () => {
             </div>
 
             <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-elevated">
-              <img
+              <img loading="lazy" decoding="async" width={1216} height={1824}
                 src={glennIphone}
                 alt="Glenn Le Bourhis, directeur de communication externalisé, expert storytelling et sciences comportementales"
                 className="w-full h-full object-cover"

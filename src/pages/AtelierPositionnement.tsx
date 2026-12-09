@@ -149,22 +149,9 @@ const AtelierPositionnement = () => {
   return (
     <>
       <Helmet>
-        <title>Atelier Positionnement à Rennes | Glenn Le Bourhis, neuromarketing</title>
-        <meta
-          name="description"
-          content="En une demi-journée, définissez votre promesse, vos cibles, vos messages forts et votre slogan. Rapport de 20 pages inclus. 590 € HT, à Rennes."
-        />
-        <link rel="canonical" href="https://glenn.bzh/offres/ateliers/positionnement" />
-        <meta property="og:title" content="Atelier Positionnement à Rennes | Glenn Le Bourhis, neuromarketing" />
-        <meta
-          property="og:description"
-          content="En une demi-journée, définissez votre promesse, vos cibles, vos messages forts et votre slogan. Rapport de 20 pages inclus. 590 € HT, à Rennes."
-        />
-        <meta property="og:url" content="https://glenn.bzh/offres/ateliers/positionnement" />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content={glennPositionnement} />
         <script type="application/ld+json">{JSON.stringify(serviceJsonLd)}</script>
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
+      
       </Helmet>
 
       <div className="min-h-screen bg-background">
@@ -196,7 +183,7 @@ const AtelierPositionnement = () => {
 
                 <div className="relative max-w-lg mx-auto lg:ml-auto w-full overflow-hidden rounded-lg">
                   <div className="absolute inset-0 rounded-lg bg-primary/20 rotate-3" aria-hidden="true" />
-                  <img
+                  <img loading="eager" fetchPriority="high"
                     src={glennPositionnement}
                     alt="Glenn Le Bourhis animant un atelier de positionnement à Rennes"
                     className="relative w-full aspect-[4/5] object-cover object-top rounded-lg border border-border/50 shadow-2xl"

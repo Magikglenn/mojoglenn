@@ -1,9 +1,9 @@
 import { ExternalLink } from "lucide-react";
-import forumIscom from "@/assets/forum-iscom.jpg";
-import podcastGaliana from "@/assets/podcast-galiana.png";
-import podcastYoutube from "@/assets/podcast-youtube.jpg";
-import instaImage from "@/assets/insta.png";
-import glennBureau from "@/assets/glenn-bureau.jpg";
+import forumIscom from "@/assets/forum-iscom.webp";
+import podcastGaliana from "@/assets/podcast-galiana.webp";
+import podcastYoutube from "@/assets/podcast-youtube.webp";
+import instaImage from "@/assets/insta.webp";
+import glennBureau from "@/assets/glenn-bureau.webp";
 
 const mediaPosts = [
   {
@@ -57,7 +57,7 @@ export const MediaSection = () => {
             >
               <div className="relative rounded-2xl overflow-hidden bg-muted/30 backdrop-blur-sm border border-border/50 transition-all duration-300 group-hover:border-accent/50 group-hover:shadow-glow-rose">
                 <div className="aspect-video overflow-hidden">
-                  <img 
+                  <img loading="lazy" decoding="async" 
                     src={post.image} 
                     alt={post.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

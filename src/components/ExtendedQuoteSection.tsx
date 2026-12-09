@@ -1,4 +1,4 @@
-import conferenceIscom from "@/assets/conference-iscom.jpg";
+import conferenceIscom from "@/assets/conference-iscom.webp";
 
 export const ExtendedQuoteSection = () => {
   return (
@@ -8,7 +8,7 @@ export const ExtendedQuoteSection = () => {
           {/* Image */}
           <div className="order-2 lg:order-1">
             <div className="aspect-[4/3] max-w-lg mx-auto rounded-2xl overflow-hidden shadow-elevated">
-              <img 
+              <img loading="lazy" decoding="async" width={1600} height={1149} 
                 src={conferenceIscom} 
                 alt="Glenn Le Bourhis en conférence - 95% de nos décisions sont irrationnelles" 
                 className="w-full h-full object-cover"

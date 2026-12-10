@@ -27,8 +27,13 @@ test("static page generation excludes unrelated FAQ and produces real 404 routin
       expect(html.includes("Terminé")).toBe(false);
     }
     // URLs without trailing slash are canonical; the slash variant redirects permanently.
-    expect(redirects.includes('/conferences/ /conferences 301!')).toBe(true);
-    expect(redirects.includes('/conferences /conferences.html 200!')).toBe(true);
+    // These rules must stay non-forced: forced rewrites to .html loop back to the same URL on Netlify.
+    expect(redirects.includes('/livre/ /livre 301')).toBe(true);
+    expect(redirects.includes('/livre /livre.html 200')).toBe(true);
+    expect(redirects.includes('/conferences/ /conferences 301')).toBe(true);
+    expect(redirects.includes('/conferences /conferences.html 200')).toBe(true);
+    expect(redirects.includes('301!')).toBe(false);
+    expect(redirects.includes('200!')).toBe(false);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

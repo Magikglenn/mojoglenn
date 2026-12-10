@@ -98,8 +98,8 @@ const redirects = [
   "/prospective /ateliers-du-futur 301",
   "/prospective/ /ateliers-du-futur 301",
   ...PAGES.filter(page => page.path !== "/").flatMap(page => [
-    `${page.path}/ ${page.path} 301!`,
-    `${page.path} ${page.path}.html 200!`,
+    `${page.path}/ ${page.path} 301`,
+    `${page.path} ${page.path}.html 200`,
   ]),
   "/* /404.html 404",
 ];

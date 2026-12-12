@@ -264,24 +264,24 @@ const Conferences = () => {
                 <div className="aspect-[16/9] overflow-hidden">
                   <img loading="lazy" decoding="async" width={1600} height={1149}
                     src={glennConference}
-                    alt="Glenn Le Bourhis en conférence au Forum ISCOM"
+                    alt="Grand Forum de la communication - ISCOM RENNES, Glenn Le Bourhis en conférence"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <figcaption className="px-4 py-3 text-sm text-muted-foreground">
-                  Glenn en conférence — Forum ISCOM.
+                  Grand Forum de la communication - ISCOM RENNES / Glenn Le Bourhis
                 </figcaption>
               </figure>
               <figure className="bg-background border border-border/60 rounded-lg overflow-hidden shadow-card">
                 <div className="aspect-[16/9] overflow-hidden">
                   <img loading="lazy" decoding="async"
                     src={glennCartel}
-                    alt="Glenn Le Bourhis en conférence devant un public au Cartel"
+                    alt="Conférence SIMPLE!, Réseau Brocélia, Glenn Le Bourhis devant un public"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <figcaption className="px-4 py-3 text-sm text-muted-foreground">
-                  Glenn en conférence — Le Cartel.
+                  Conférence SIMPLE!, Réseau Brocélia / Glenn Le Bourhis
                 </figcaption>
               </figure>
             </div>

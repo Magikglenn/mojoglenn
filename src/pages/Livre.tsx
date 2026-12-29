@@ -71,7 +71,7 @@ const Livre = () => (
               <li className="rounded-full border border-accent/60 px-4 py-2 text-foreground font-semibold">22,90 € TTC</li>
             </ul>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button asChild variant="hero" size="lg" className={focusRing}><a href="#precommander">Précommander le livre <ArrowRight className="w-4 h-4" /></a></Button>
+              <Button asChild variant="hero" size="lg" className={focusRing}><a href="https://www.editions-prochain-chapitre.fr/livres/p/bullshit-marketing" target="_blank" rel="noopener noreferrer">Précommander le livre <ArrowRight className="w-4 h-4" /></a></Button>
               <Button asChild variant="outline" size="lg" className={focusRing}><a href={PDF_URL} target="_blank" rel="noopener noreferrer"><FileText className="w-4 h-4" /> Lire les 10 premières pages</a></Button>
             </div>
           </div>

@@ -11,3 +11,4 @@
 - [ ] Compléter le statut et l’adresse professionnelle : informations non fournies par l’utilisateur.
 - [ ] Mettre l’adresse publique Lovable à jour : nécessite une republication autorisée par l’utilisateur.- [x] P1 : supprimer « Terminé », alléger les images en WebP, une seule source pour les balises SEO, URLs sans barre finale.
 - [ ] P1 : vérifier sur glenn.bzh après déploiement Netlify que /conferences/ redirige vers /conferences (non testable hors Netlify).
+- [x] Page /livre : précommande principale et bouton « chez l'éditeur » vers la page du livre chez Éditions Prochain Chapitre, Fnac / Amazon / Cultura conservés.

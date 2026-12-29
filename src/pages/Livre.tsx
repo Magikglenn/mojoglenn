@@ -20,6 +20,7 @@ const assetUrl = (asset: { url: string }) => new URL(asset.url, "https://mojogle
 const OG_URL = assetUrl(ogImg);
 
 const stores = [
+  { label: "Précommander chez l'éditeur", href: "https://www.editions-prochain-chapitre.fr/livres/p/bullshit-marketing" },
   { label: "Précommander chez Fnac", href: "https://www.fnac.com/a23808483/Glenn-Le-Bourhis-Bullshit-Marketing" },
   { label: "Précommander chez Amazon", href: "https://www.amazon.fr/Bullshit-Marketing-Pourquoi-cerveau-mythos/dp/2488886297/ref=tmm_pap_swatch_0" },
   { label: "Précommander chez Cultura", href: "https://www.cultura.com/p-bullshit-marketing-9782488886291.html" },
